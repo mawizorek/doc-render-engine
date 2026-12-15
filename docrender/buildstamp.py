@@ -277,26 +277,33 @@ def _corner(page) -> str:
     its failure mode is a blank corner that reports nothing. The URL therefore lands
     in the one form that rendered in the engine available to test. § the sibling.
 
-    ⚠️ AND IT IS STILL NOT FETCHED ON SCREEN, which is the whole reason this is a
-    background rather than an `<img>`. The `<p>` carries `hidden`, so on screen the
-    subtree is `display: none` and a background image on a non-rendered box is not
-    requested -- where an `<img>` is fetched whether or not it is displayed
-    (~168KB on every page load of a site whose readers mostly never print).
+    🔴 AND IT IS NOW FETCHED ON SCREEN, ON PURPOSE (2026-12-15). This said ~~it is
+    still not fetched on screen~~ -- true, and that WAS the bug. Chrome does not wait
+    for an image first requested at print time, so a never-fetched background printed
+    blank on a cold cache and fine once something had cached it: Michael's *"doesn't
+    consistently print or export."* So a `<link rel="preload" as="image">` now rides
+    INSIDE the hidden `<p>` (body-legal; `display: none` by UA, so it changes no
+    sibling selector and no flex child). Cost: one fetch per visitor, cached after.
+    🚩 `logo-horizontal.jpg` is 172 KB; re-encoding it is the lever on that cost.
 
     🚫 NO `title` ON EITHER NODE. On the corner it was never readable (paper has no
     hover); on the foot it would draw a browser tooltip over our own popup.
     """
     url = _logo_url(page)
     mark = ""
+    preload = ""
     if url:
+        safe = html.escape(url, quote=True)
+        preload = '<link rel="preload" as="image" fetchpriority="low" href="' + safe + '">'
         mark = (
             '<span class="buildstamp__mark" aria-hidden="true"'
-            ' style="background-image:url(&quot;' + html.escape(url, quote=True)
+            ' style="background-image:url(&quot;' + safe
             + '&quot;)"></span>'
         )
 
     return (
         '<p class="buildstamp buildstamp--corner" hidden>'
+        + preload
         + '<span class="buildstamp__row">'
         + mark
         + '<span class="buildstamp__text">' + _CORNER_TEXT + "</span>"
