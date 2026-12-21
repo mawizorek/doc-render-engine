@@ -1,0 +1,71 @@
+name: Migration · binder stamp (one-shot, 2026-12-21)
+
+# ONE-SHOT. Stamps `binder: [..]` into uritp-docs REPO_PAGES frontmatter from
+# bin/migrations/2026-12-21-binder-stamp.tsv. Lives in the ENGINE on purpose:
+# the content repo holds documents only (see uritp-docs revision-log.yml), so
+# migration tooling may not live there.
+#
+# Fires once when this lands on main. The script is idempotent, so a rerun
+# (workflow_dispatch) stamps nothing new and commits nothing.
+#
+# The skip report is the COMMIT MESSAGE on uritp-docs, so it outlives the
+# Actions log.
+#
+# ⚠️ DELETE this workflow, the script and the TSV once the build-time binder
+# self-heal lands. Owed on the uritp-docs sweep task.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bin/migrations/2026-12-21-binder-stamp.tsv"
+      - ".github/workflows/migrate-binder-stamp.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: migrate-binder-stamp
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the engine
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: engine
+
+      - name: Check out uritp-docs
+        uses: actions/checkout@v4
+        with:
+          repository: mawizorek/uritp-docs
+          ref: main
+          path: content
+          # The PAT, not github.token: github.token is scoped to THIS repo and
+          # cannot push to uritp-docs. Same secret publish.yml deploys with.
+          token: ${{ secrets.DOCRENDER_TOKEN }}
+
+      - name: Stamp
+        run: |
+          python3 engine/bin/migrations/binder_stamp.py \
+            engine/bin/migrations/2026-12-21-binder-stamp.tsv content > report.txt
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit to uritp-docs main, only if anything changed
+        working-directory: content
+        run: |
+          if [ -z "$(git status --porcelain -- REPO_PAGES)" ]; then
+            echo "Nothing to stamp. Already current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add REPO_PAGES
+          git commit -F ../report.txt
+          git push
