@@ -1,0 +1,78 @@
+name: Migration · uritp restructure (one-shot, 2026-12-21)
+
+# ONE-SHOT. Applies bin/migrations/2026-12-21-restructure.json to uritp-docs:
+# four new sub-binders (SM Handbook, Production Events, House Speech, Box
+# Office), course-info becomes a hidden Course Catalog binder, role pages leave
+# the department binders for People & Roles. No ids change, so no forwards.
+# Lives in the ENGINE: the content repo holds documents only.
+#
+# Idempotent. The report is the COMMIT MESSAGE on uritp-docs.
+# ⚠️ DELETE with the other migrate-*.yml once binder self-heal lands.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bin/migrations/2026-12-21-restructure.json"
+      - "bin/migrations/restructure.py"
+      - ".github/workflows/migrate-restructure.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: migrate-restructure
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  GIT_TERMINAL_PROMPT: "0"
+  GIT_EDITOR: "true"
+
+jobs:
+  restructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the engine
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: engine
+
+      - name: Check out uritp-docs
+        timeout-minutes: 10
+        uses: actions/checkout@v4
+        with:
+          repository: mawizorek/uritp-docs
+          ref: main
+          path: content
+          token: ${{ secrets.DOCRENDER_TOKEN }}
+
+      - name: Restructure
+        timeout-minutes: 3
+        run: |
+          date -u
+          timeout 150 python3 -u engine/bin/migrations/restructure.py \
+            engine/bin/migrations/2026-12-21-restructure.json content > report.txt
+          date -u
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit to uritp-docs main, only if anything changed
+        timeout-minutes: 4
+        working-directory: content
+        run: |
+          date -u
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to change. Already current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -F ../report.txt
+          date -u
+          git push || { git pull --rebase --no-edit && git push; }
+          date -u
