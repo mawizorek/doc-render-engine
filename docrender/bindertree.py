@@ -29,7 +29,7 @@ This module only BUILDS the tree. bindernav.py turns it into MkDocs nav.
 
 from __future__ import annotations
 
-from . import nav, state
+from . import nav, navstate, state
 
 ROOT = "binder-root"
 
@@ -206,7 +206,8 @@ def drawn(tree: dict, bid: str, depth: int = 0, seen: set | None = None,
     """The sidebar rows one binder would draw: (depth, kind, label).
 
     Same rule as bindernav: a page or binder's FIRST appearance in sidebar order
-    is the real one ("page"/"binder"); every later appearance is a "link".
+    is the real one ("page"/"binder"); every later appearance is a "link". A
+    binder declaring `nav: hidden` draws its row and nothing under it.
     """
     seen = set() if seen is None else seen
     placed = set() if placed is None else placed
@@ -229,7 +230,8 @@ def drawn(tree: dict, bid: str, depth: int = 0, seen: set | None = None,
         placed.add(cid)
         if cid in tree:
             rows.append((depth, "binder", title))
-            rows += drawn(tree, cid, depth + 1, seen, placed)
+            if navstate.declared(tree[cid]["src"]) != "hidden":
+                rows += drawn(tree, cid, depth + 1, seen, placed)
         else:
             rows.append((depth, "page", title))
     return rows
