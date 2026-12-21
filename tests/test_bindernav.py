@@ -99,6 +99,18 @@ def test_tree_shape_first_appearance_vs_link():
     assert [id(p) for p in nav.pages] == [id(by[k]) for k in want]     # sidebar order
 
 
+def test_nav_hidden_binder_keeps_row_drops_members():
+    files = _setup()
+    state.BY_SRC["BINDER/tools.md"]["nav"] = "hide"
+    by = {f.src_uri: f.page for f in files}
+    nav = SimpleNamespace(items=[], pages=[])
+    bindernav.swap(nav, files)
+    safety = nav.items[0].children[1]
+    assert safety.children[1] is by["BINDER/tools.md"]                # row only, not a Section
+    assert not any(p is by["p/saw.md"] for p in nav.pages)            # member not drawn
+    assert "binder nav hidden" in "\n".join(state.REPORT["notes"])
+
+
 def test_strict_failure_raises_when_live():
     files = _setup()
     state.INSTANCE["nav_strict"] = True
