@@ -27,6 +27,18 @@ content_branch: main
 # `nav_strict: true` once the build report is clean to make them abort.
 nav_source: binders
 
+# =============================================================================
+# 🔗 SHORT URLS (2026-12-21, specs/short-urls.md)
+# =============================================================================
+# > Michael: *"we're just switching which one is the default viewed and printed
+# > one."*
+#
+# Every page with an `id:` is SERVED at a 5-char code from its id, or at its
+# `xt_id:` when set. The folder path and the id still WORK: both redirect to the
+# served code. QR codes print the served code. Delete this line to go back to
+# folder URLs on the next build.
+short_urls: true
+
 # ⭐ OTHER NAMES THIS SITE ANSWERS TO ON THE COMMAND LINE (added 2026-08-05).
 #
 # `publish` (the terminal helper) resolves whatever you type against the slug
