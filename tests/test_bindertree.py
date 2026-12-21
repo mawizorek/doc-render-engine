@@ -1,4 +1,4 @@
-"""binder-nav: bindertree.build(), shadow(), the reconcile bot, the unlisted scrub.
+"""binder-nav: bindertree.build(), shadow(), the unlisted scrub.
 
 Spec: specs/binder-nav.md. No MkDocs needed.
 
@@ -12,22 +12,19 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
-sys.path.insert(0, str(ROOT_DIR / "bin"))
 
 from docrender import bindertree, state, unlistedout  # noqa: E402
-import reconcile_binders as bot  # noqa: E402
 
 PAGES = {
     "BINDER/root.md": {"id": "binder-root", "title": "Home", "type": "binder", "status": "public",
                        "chain": ["binder-shop", "binder-foh"]},
-    "BINDER/unfiled.md": {"id": "binder-unfiled", "title": "Unfiled", "type": "binder",
-                          "status": "unlisted", "chain": []},
     "BINDER/shop.md": {"id": "binder-shop", "title": "Shop", "type": "binder", "status": "public",
                        "chain": [{"section": "Safety"}, "policy-fire", "binder-tools"]},
     "BINDER/tools.md": {"id": "binder-tools", "title": "Tools", "type": "binder", "status": "public",
                         "binder": "binder-shop", "chain": ["policy-saw"]},
     "BINDER/foh.md": {"id": "binder-foh", "title": "FOH", "type": "binder", "status": "public",
-                      "chain": ["policy-fire"]},
+                      "chain": ["policy-fire", "policy-old"]},
+    "p/old.md": {"id": "policy-old", "title": "Old", "status": "public"},   # listed, names nothing: stale
     "p/fire.md": {"id": "policy-fire", "title": "Fire", "status": "public",
                   "binder": ["binder-shop", "binder-foh"]},
     "p/saw.md": {"id": "policy-saw", "title": "Saw", "status": "public", "binder": "binder-tools"},
@@ -46,26 +43,30 @@ def _setup(extra=None):
     state.INSTANCE = {}
 
 
-def test_membership_union_and_home():
+def test_membership_unordered_stale_unfiled():
     _setup()
     got = bindertree.build(strict=False)
     t = got["binders"]
-    assert t["binder-shop"]["unsorted"] == ["policy-ladders"]
-    assert t["binder-foh"]["unsorted"] == ["secret"]
-    assert t["binder-unfiled"]["unsorted"] == ["stray"]
-    assert got["home"]["policy-fire"] == "binder-shop"
-    assert got["home"]["binder-tools"] == "binder-shop"
-    assert got["home"]["binder-shop"] == "binder-root"   # listed, unclaimed: chain is the claim
+    assert t["binder-shop"]["unordered"] == ["policy-ladders"]
+    assert t["binder-foh"]["unordered"] == ["secret"]
+    assert t["binder-foh"]["stale"] == ["policy-old"]
+    assert got["unfiled"] == ["stray"]
     assert got["failures"] == []
+    notes = "\n".join(state.REPORT["notes"])
+    assert "UNORDERED in `binder-shop`" in notes and "STALE in `binder-foh`" in notes
+    assert "UNFILED: 1" in notes
 
 
-def test_drawn_nests_and_hides_unlisted():
+def test_drawn_first_appearance_is_real_and_unordered_at_end():
     _setup()
     t = bindertree.build(strict=False)["binders"]
     rows = bindertree.drawn(t, "binder-root")
-    assert (0, "binder", "Shop") in rows and (1, "section", "Safety") in rows
+    assert rows[0] == (0, "binder", "Shop") and (1, "section", "Safety") in rows
     assert (2, "page", "Saw") in rows                      # nested binder branch
-    assert (1, "section", "Unsorted") in rows and (1, "page", "Ladders") in rows
+    shop_rows = rows[:rows.index((0, "binder", "FOH"))]
+    assert shop_rows[-1] == (1, "page", "Ladders")         # unordered: end, no header
+    assert not any(label == "Unsorted" for _, _, label in rows)
+    assert (1, "link", "Fire") in rows                     # second appearance
     assert not any(label == "Secret" for _, _, label in rows)
 
 
@@ -81,7 +82,7 @@ def test_dead_id_missing_binder_flag_and_cycle_fail():
     f = "\n".join(bindertree.build(strict=False)["failures"])
     assert "`nope`" in f and "RETIRED flag" in f and "binder-ghost" in f
     assert "binder cycle" in f and f.count("binder cycle") == 1
-    assert "WILL FAIL" in "\n".join(state.REPORT["missing_required"])
+    assert "fails under `nav_strict`" in "\n".join(state.REPORT["missing_required"])
 
 
 def test_strict_raises():
@@ -99,56 +100,7 @@ def test_shadow_report():
     _setup()
     bindertree.shadow()
     out = "\n".join(state.REPORT["notes"])
-    assert "shadow sidebar" in out and "+ Shop" in out and "waiting for the reconcile bot" in out
-
-
-BINDER_MD = """---
-id: binder-shop
-title: Shop
-type: binder
-status: public
-chain:
-  # keep this comment
-  - section: Safety
-    subtitle: Read first
-  - policy-fire
-summary: x
----
-
-## Contents
-"""
-
-
-def test_patch_appends_under_unsorted_and_keeps_comments():
-    out = bot.patch(BINDER_MD, ["policy-ladders"])
-    assert "# keep this comment" in out and "summary: x" in out
-    meta, _ = bot._frontmatter(out)
-    assert meta["chain"][-2:] == [{"section": "Unsorted"}, "policy-ladders"]
-    again = bot.patch(out, ["policy-saw"])               # Unsorted already last: no 2nd header
-    meta, _ = bot._frontmatter(again)
-    assert meta["chain"][-3:] == [{"section": "Unsorted"}, "policy-ladders", "policy-saw"]
-
-
-def test_patch_refuses_flow_style_and_adds_missing_chain():
-    assert bot.patch("---\nid: b\ntype: binder\nchain: [a]\n---\n", ["x"]) is None
-    out = bot.patch("---\nid: b\ntype: binder\n---\nbody\n", ["x"])
-    meta, _ = bot._frontmatter(out)
-    assert meta["chain"] == [{"section": "Unsorted"}, "x"] and out.endswith("body\n")
-
-
-def test_bot_end_to_end():
-    with tempfile.TemporaryDirectory() as d:
-        root = Path(d)
-        (root / "BINDER").mkdir()
-        (root / "p").mkdir()
-        (root / "BINDER/shop.md").write_text(BINDER_MD)
-        (root / "p/fire.md").write_text("---\nid: policy-fire\nstatus: public\nbinder: binder-shop\n---\n")
-        (root / "p/lad.md").write_text("---\nid: policy-ladders\nstatus: public\nbinder: [binder-shop]\n---\n")
-        assert bot.main([d, "--write"]) == 0
-        meta, _ = bot._frontmatter((root / "BINDER/shop.md").read_text())
-        assert meta["chain"][-1] == "policy-ladders"
-        files = bot.load(root)
-        assert bot.plan(files) == {}                     # idempotent
+    assert "shadow sidebar" in out and "+ Shop" in out and "~ Fire" in out
 
 
 def test_unlisted_scrub():

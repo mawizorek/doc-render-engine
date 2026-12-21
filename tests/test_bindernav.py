@@ -78,7 +78,7 @@ def test_off_by_default():
     assert bindernav.swap(nav, files).items == ["folder tree"]
 
 
-def test_tree_shape_home_vs_link():
+def test_tree_shape_first_appearance_vs_link():
     files = _setup()
     by = {f.src_uri: f.page for f in files}
     nav = SimpleNamespace(items=[], pages=[])
@@ -89,9 +89,9 @@ def test_tree_shape_home_vs_link():
     safety = shop.children[1]
     assert isinstance(safety, Section) and safety.title == "Safety"
     fire, tools = safety.children
-    assert fire is by["p/fire.md"] and fire.parent is safety          # home: real page
+    assert fire is by["p/fire.md"] and fire.parent is safety          # first appearance: real page
     assert isinstance(tools, Section) and tools.children[1] is by["p/saw.md"]
-    assert by["p/saw.md"].parent is tools                              # breadcrumb = home chain
+    assert by["p/saw.md"].parent is tools                              # breadcrumb = first appearance
     assert isinstance(foh.children[1], Link) and foh.children[1].url == "p/fire/"   # elsewhere: link
     assert not any(getattr(c, "title", "") == "Secret" for c in foh.children)        # D4
     assert by["BINDER/root.md"].parent is None                          # undrawn: no old parent
@@ -101,13 +101,14 @@ def test_tree_shape_home_vs_link():
 
 def test_strict_failure_raises_when_live():
     files = _setup()
+    state.INSTANCE["nav_strict"] = True
     state.BY_SRC["BINDER/foh.md"]["chain"] = ["ghost"]
     try:
         bindernav.swap(SimpleNamespace(items=[], pages=[]), files)
     except Exception as e:
         assert "ghost" in str(e) or isinstance(e, ImportError)
     else:
-        raise AssertionError("dead id did not fail the live build")
+        raise AssertionError("dead id did not fail a strict live build")
 
 
 def test_pagedates_from_git():
