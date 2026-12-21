@@ -23,14 +23,14 @@ key, resolved by `collection.expanded()`, never wired into prev/next or a strip
 (`nav.declared()` skips binders). ⭐ That retires the old price this file used to
 state -- "a binder IS a program, so its members also get its flow strip".
 
-🕰 ONE DEPRECATION CYCLE (B2). `type: program` + `binder: true` is still offered
-as a preset, and reported, so the live binders do not vanish from the composer
-mid-migration. `binder:` on any other page, or `binder: false`, is a dead key and
-reported. Delete the legacy path once the build report is clean of it.
+🔁 `binder:` CHANGED MEANING 2026-12-20 (`specs/binder-nav.md` N1). The B2
+deprecation cycle is over: the bool flag is no longer a preset, and
+`docrender/bindertree.py` reports `binder: true|false` as a failure. `binder:`
+now names the binder ids a page belongs to, read there, not here.
 
 ⭐ THE MENU IS GENERATED, NEVER DECLARED (B9). Presets carry a `kind`:
-`binder` for every `type: binder` (and the legacy flag), `program` for every
-`type: program` with `export: [packet]`. No `print-menu:` key exists.
+`binder` for every `type: binder`, `program` for every `type: program` with
+`export: [packet]`. No `print-menu:` key exists.
 
 🔴 PUBLIC MEMBERS ONLY, THE PACKET'S LEAK RULE VERBATIM (B10). The composer lists
 pages from the search index, which holds public pages only; a preset naming an
@@ -69,22 +69,6 @@ def _title(src, page=None) -> str:
 
 def _type(src) -> str:
     return str(_meta(src).get("type") or "").strip().lower()
-
-
-def _flag(src) -> None:
-    """Report every `binder:` key. B2: the flag retires into the type."""
-    meta = _meta(src)
-    if "binder" not in meta:
-        return
-    val, kind = meta.get("binder"), _type(src)
-    if kind == nav.BINDER:
-        why = "is redundant on `type: binder`. Remove it."
-    elif val is True and kind == "program":
-        why = ("is DEPRECATED. Still offered as a preset this cycle; switch the page to "
-               "`type: binder`, or drop the key if it is a program people complete.")
-    else:
-        why = "does nothing on a `type: " + (kind or "?") + "` page. Remove it."
-    state.note("missing_required", src + " `binder: " + str(val).lower() + "` " + why)
 
 
 def _pages(src, ids, by_id, urls, refuse) -> list:
@@ -127,7 +111,6 @@ def on_nav(nav_obj, config, files):
     chains = nav.declared(report=False)
     binds = collection.binders(report=True)
     for src in sorted(state.BY_SRC):
-        _flag(src)
         meta = _meta(src)
         pid = str(meta.get("id") or "").strip()
         if src in binds:
@@ -136,9 +119,6 @@ def on_nav(nav_obj, config, files):
                 e if "section" in e else e["id"]
                 for e in collection.expanded(src, report=True)
             ]
-        elif _type(src) == "program" and meta.get("binder") is True:
-            kind = "binder"  # legacy flag, one cycle (B2)
-            ids = chains.get(src) or []
         elif _type(src) == "program" and "packet" in packet.kinds(meta, src):
             kind = "program"
             ids = ([pid] if pid else []) + list(chains.get(src) or [])
