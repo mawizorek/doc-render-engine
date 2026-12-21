@@ -1,0 +1,11 @@
+# Extra forwarding addresses for short_urls (docrender/forwards.py). from = old path or @old-id, to = page id.
+# 2026-12-21 nav build: typo ids fixed (old id + its code forward to the new id).
+from	to
+@responsibilties-he	responsibilities-he
+@responsibilties-asst-he	responsibilities-asst-he
+@responsibilties-ave	responsibilities-ave
+@responsibilties-assistant-ave	responsibilities-assistant-ave
+@responsibilties-scene-shop-assistant	responsibilities-scene-shop-assistant
+@policy-dumspter	policy-dumpster
+@program-asl-interpretted-performance	program-asl-interpreted-performance
+@sign-content-disclosure	doc-content-disclosure
