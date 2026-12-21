@@ -37,9 +37,17 @@ _TOP_KEY = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_-]*)[ \t]*:")
 # Fenced blocks (``` or ~~~, any indent, any info string) and inline code spans
 # (one or more backticks). Ordered longest-first so a fence is never mistaken
 # for an inline span that happens to start with three backticks.
+#
+# 🔴 THE INLINE ARM IS `.*?`, NEVER `(?:.|\n)*?` (2026-12-21, the theatre hang).
+# Under (?s) `.` already matches a newline, so `.|\n` gave EVERY newline two ways
+# to match. An unclosed backtick then backtracked through 2^(lines after it)
+# paths before giving up: 22 lines took a second, 30 took minutes, and the
+# theatre Render step sat inside this regex, holding the GIL, from August until
+# the 15-minute job timeout every run. Same matches, linear time. Do not
+# "clarify" it back.
 _PROTECTED = re.compile(
     r"(?ms)^[ \t]*(?P<f>`{3,}|~{3,}).*?(?:^[ \t]*(?P=f)[ \t]*$|\Z)"
-    r"|(?P<t>`+)(?:.|\n)*?(?P=t)"
+    r"|(?P<t>`+).*?(?P=t)"
 )
 
 #: A trailing `key=value` pair on a `!!!` directive line. Lifted verbatim from
