@@ -180,12 +180,9 @@ _ALIGN_ASSETS = ("align.css",)
 #: also low: these are `.dr-gloss` / `[data-role-print]` rules that match nothing
 #: at all on a site with no roles.
 #:
-#: ⭐ POSITION FREE, said out loud so nobody later defends it. The only selector it
-#: shares with any other sheet is `.md-typeset a`, and it sets `position` there
-#: while nothing else does -- so there is no selector-and-property PAIR in either
-#: medium. Its print half needs no group position either: every declaration in it
-#: carries `!important`, because print-flow.css's `display: revert !important` has
-#: already beaten a plain rule twice in this feature family.
+#: ⭐ POSITION FREE: its only shared selector is `.md-typeset a`, where it alone
+#: sets `position`; every print declaration carries `!important` (print-flow.css's
+#: `display: revert !important` has beaten a plain rule twice in this family).
 _GLOSS_ASSETS = ("gloss.css",)
 
 #: THE PROGRAM PACKET (BUILD 10, 2026-08-30). The export button on screen; the
@@ -229,12 +226,8 @@ _PACKET_ASSETS = ("packet.css", "print-packet.css")
 #: COLOUR ALONE -- `$clr-green-a400` measures 1.35:1 on that same row, and the
 #: distinction dies outright on a greyscale printer.
 #:
-#: ⭐ (2) IS THE ONE THAT MATTERED. This engine's whole reason for a clickable
-#: checkbox is Michael's worksheet: *"whatever isn't checked off is what I need to
-#: order."* A printed sheet whose two states differ only in hue cannot express
-#: that -- and `base.css` had already written the general rule for `docrender-dead`
-#: (*"unclickable is not a cue, it is the ABSENCE of one"*). Same law, second
-#: element.
+#: ⭐ (2) IS THE ONE THAT MATTERED: Michael's worksheet (*"whatever isn't checked
+#: off is what I need to order"*) needs the two states to differ without colour.
 #:
 #: ⚠️ UNCONDITIONAL, like every group but the router's (D3). A task list is body
 #: markup, so no frontmatter scan can see it, and the cost of being wrong is a few
@@ -242,27 +235,26 @@ _PACKET_ASSETS = ("packet.css", "print-packet.css")
 _TASKLIST_ASSETS = ("tasklist.css",)
 
 #: THE PRINT MENU + THE COMPOSER + COPY AS TEXT (BUILD 8 Feature B; BUILD 11
-#: phase 1; copytext 2026-10-03). The header printer icon's panel (margins in
-#: inches, text size), the full-screen composer that stitches several pages into
-#: one printable document, and the preview bar's clipboard copy of that same
-#: stitched document. Specs: specs/print-control-dl.md, specs/print-compose.md
-#: (§9 is the copy).
+#: phase 1; copytext 2026-10-03; print window 2026-12-21). The header printer
+#: icon opens the small print window (printmenu.*), which leads to the settings
+#: panel (margins in inches, text size), the composer that stitches several
+#: pages into one printable document, and the preview bar's clipboard copy.
+#: Specs: specs/print-control-dl.md, specs/print-compose.md, specs/print-menu.md.
 #:
 #: 🔴 printctl.js ENFORCES THE 1.5in INLINE BUDGET (left + right) so a printed data
 #: table never crosses the 640px list-mode threshold -- the fourth place that
-#: number is load-bearing (print.css's `@page` is the third). ⭐ copytext.js is the
-#: FIFTH: below that measure a table cannot survive, so the plain rung emits list
-#: mode rather than inventing a plain-text table format.
+#: number is load-bearing (print.css's `@page` is the third; copytext.js the fifth).
 #:
 #: Position FREE (D8): every selector is .dr-printctl* / .dr-compose* /
-#: .dr-copytext*. The runtime <style> goes last in <head>. Script order is free
-#: but one belt: printdial.js + printfurn.js (split from printctl.js 10-07) sit
-#: BEFORE it, though it reads both at DOMContentLoaded and guards every call.
-#: The composer is found at click time; copytext.js OBSERVES for its bar.
-#: ⚠️ UNCONDITIONAL (D3): every page can be printed.
+#: .dr-copytext* / .dr-printmenu*. The runtime <style> goes last in <head>.
+#: Script order is free but one belt: printdial.js + printfurn.js (split from
+#: printctl.js 10-07) sit BEFORE it, though it reads both at DOMContentLoaded and
+#: guards every call. The composer is found at click time; copytext.js and
+#: printmenu.js OBSERVE for the preview bar. ⚠️ UNCONDITIONAL (D3).
 _PRINTCTL_ASSETS = (
     "printctl.css", "printdial.js", "printfurn.js", "printctl.js",
     "printcompose.css", "printcompose.js", "copytext.css", "copytext.js",
+    "printmenu.css", "printmenu.js",
 )
 
 
@@ -285,10 +277,9 @@ def hand_written_css() -> tuple[str, ...]:
     this walk in the same commit that created them, because whoever added them
     read this line first. ⚠️ The number is safe to write ONLY because the list
     beside it is exhaustive: a bare count here would rot the way every
-    hand-maintained total in this repo has. ⭐ `print-md-bridge.css` (08-31) needed
-    no edit here at all -- it joined an EXISTING group, which is the payoff for
-    walking groups rather than filenames. ⭐ `copytext.css` (10-03) is the second
-    one to need no edit, same reason.
+    hand-maintained total in this repo has. ⭐ `print-md-bridge.css` (08-31),
+    `copytext.css` (10-03) and `printmenu.css` (12-21) needed no edit here: each
+    joined an EXISTING group, which is the payoff for walking groups.
 
     ⚠️ It guards against a forgotten GROUP. Nothing guards against a forgotten
     FILE, and an unregistered sheet is invisible here whether the omission was
