@@ -1,5 +1,6 @@
-# General theatre notes — practice that is not tied to one building, plus the
-# venue records that are.
+# Michael Wizorek's theatre craft site: general practice and reference, plus
+# venue records (Ogunquit Playhouse is one venue). Michael's, always
+# (ruled 2026-12-21).
 #
 # Renamed from `oph` on 2026-08-03.
 
@@ -24,6 +25,10 @@ aliases: [theatre-docs, "Theatre Notes", oph]
 # primary content rather than an illustration of it, which is the right call
 # for a site whose first real pages are 130-row circuit schedules.
 theme: database
+
+# 🧭 Sidebar = binder tree (specs/binder-nav.md), rooted at binder-root in
+# theatre-docs binders/. Lenient: nav failures are reported, not fatal.
+nav_source: binders
 
 # 🔀 One quiet "Edit this page on GitHub" at the foot, and nothing else in the
 # site mentions a repository. Set to `false` to remove even that -- the
