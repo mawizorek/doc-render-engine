@@ -13,6 +13,20 @@ base_url: https://mawizorek.github.io/uritp-docs/
 content_repo: mawizorek/uritp-docs
 content_branch: main
 
+# =============================================================================
+# 📚 THE SIDEBAR COMES FROM BINDERS (2026-12-20, specs/binder-nav.md)
+# =============================================================================
+# > Michael: *"i want to see the binder version!! i don't even use the current
+# > navigation besides searching."*
+#
+# The top level is the `chain:` of the page with `id: binder-root`. Folders no
+# longer shape the sidebar. Delete this line to get the folder sidebar back on
+# the next build; nothing else changes.
+#
+# ⚠️ LENIENT: dead ids and other binder failures are reported and skipped. Add
+# `nav_strict: true` once the build report is clean to make them abort.
+nav_source: binders
+
 # ⭐ OTHER NAMES THIS SITE ANSWERS TO ON THE COMMAND LINE (added 2026-08-05).
 #
 # `publish` (the terminal helper) resolves whatever you type against the slug
