@@ -1,0 +1,70 @@
+name: Migration · outside pages flatten (one-shot, 2026-12-21)
+
+# ONE-SHOT. Moves the uritp-docs pages outside REPO_PAGES into REPO_PAGES,
+# stamps `binder:`, appends them to their binders' `chain:`, and deletes the
+# retired pages, from bin/migrations/2026-12-21-outside-pages.tsv. Lives in
+# the ENGINE on purpose: the content repo holds documents only.
+#
+# Old addresses keep working through instances/uritp/forwards.tsv
+# (docrender/forwards.py), which lands in the same PR so the publish this
+# push triggers already forwards them.
+#
+# Idempotent. The report is the COMMIT MESSAGE on uritp-docs.
+#
+# ⚠️ DELETE this workflow, the script and the TSV once the build-time binder
+# self-heal lands, together with migrate-binder-stamp.yml.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bin/migrations/2026-12-21-outside-pages.tsv"
+      - ".github/workflows/migrate-outside-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: migrate-outside-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  flatten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the engine
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: engine
+
+      - name: Check out uritp-docs
+        uses: actions/checkout@v4
+        with:
+          repository: mawizorek/uritp-docs
+          ref: main
+          path: content
+          token: ${{ secrets.DOCRENDER_TOKEN }}
+
+      - name: Flatten
+        run: |
+          python3 engine/bin/migrations/outside_pages.py \
+            engine/bin/migrations/2026-12-21-outside-pages.tsv content > report.txt
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit to uritp-docs main, only if anything changed
+        working-directory: content
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to move. Already current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -F ../report.txt
+          git pull --rebase
+          git push
