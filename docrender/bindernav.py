@@ -23,6 +23,10 @@ Shape:
     later appearance Link(title, url): it shows, it never claims "you are here"
     unordered        members the chain lacks render at the end (N5)
     not public       skipped (D4)
+    `nav: hidden`    on a binder page (N11): the binder keeps its own row and
+                     draws none of its members. Read through navstate.declared(),
+                     never parsed here. `expanded` and `routed` on a binder are
+                     reported, not built yet; the binder draws as `collapsed`.
 
 Every Page not drawn gets `parent = None`, so no breadcrumb can show a folder
 path that no longer exists in the sidebar.
@@ -30,7 +34,7 @@ path that no longer exists in the sidebar.
 
 from __future__ import annotations
 
-from . import bindertree, state
+from . import bindertree, navstate, state
 
 
 def _id(meta) -> str:
@@ -88,6 +92,14 @@ def swap(nav_obj, files):
             return None
         title = str(meta.get("title") or page.title or cid)
         if cid in tree and cid not in seen and place(page):
+            mode = navstate.declared(page.file.src_uri)
+            if mode == "hidden":
+                state.note("notes", page.file.src_uri + " - binder nav hidden - its row "
+                           "shows, its members are not drawn under it.")
+                return page
+            if mode in ("expanded", "routed"):
+                state.note("notes", page.file.src_uri + ": `nav: " + mode + "` is not "
+                           "built for binders yet. Drawn collapsed.")
             kids = branch(cid, seen | {cid})
             return Section(title, kids) if kids else None
         if cid not in tree and place(page):
