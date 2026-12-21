@@ -31,7 +31,7 @@ import gzip
 import re
 from pathlib import Path
 
-from . import state
+from . import shortcode, state
 
 _URL = re.compile(r"[ \t]*<url>.*?</url>[ \t]*\n?", re.S)
 _LOC = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.S)
@@ -74,7 +74,9 @@ def scrub_sitemap(config) -> int:
     directory = True if flag is None else bool(flag)
     site_dir = Path(str(_get(config, "site_dir")))
     base = str(_get(config, "site_url") or "").rstrip("/") + "/"
-    urls = {page_url(src, directory) for src, meta in state.BY_SRC.items() if _unlisted(meta)}
+    # Served URL first: under `short_urls` an unlisted page lives at its code (shortcode.py).
+    urls = {shortcode.URLS.get(src) or page_url(src, directory)
+            for src, meta in state.BY_SRC.items() if _unlisted(meta)}
     path = site_dir / "sitemap.xml"
     if not urls or not path.exists():
         return 0
