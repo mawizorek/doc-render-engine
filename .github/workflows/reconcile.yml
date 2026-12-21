@@ -1,0 +1,84 @@
+name: Reconcile binders
+
+# THE WRITE-BACK BOT (specs/binder-nav.md N5, D10).
+# A page claims a binder with `binder:`; if that binder's `chain:` doesn't list
+# it, bin/reconcile_binders.py appends the id under `section: Unsorted` and this
+# commits it STRAIGHT to the content repo's main. Chain lines only, never a body.
+#
+# Its own workflow, not a step in publish.yml or build.yml: those deploy, this
+# edits content, and the five-minute poll picks the commit up and rebuilds.
+#
+# ⚠️ DOCRENDER_TOKEN needs WRITE on the content repo. It already has it: the
+# deploy step pushes gh-pages to the same repo with the same secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which site
+        required: true
+        default: uritp
+        type: choice
+        options:
+          - uritp
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reconcile-${{ inputs.site || 'uritp' }}
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the engine
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: engine
+
+      - name: Resolve the site
+        id: site
+        working-directory: engine
+        run: |
+          slug="${{ inputs.site || 'uritp' }}"
+          repo=$(python3 -c "import yaml; print(yaml.safe_load(open('instances/$slug/site.yml'))['content_repo'])")
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the content
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.site.outputs.repo }}
+          ref: main
+          path: content
+          token: ${{ secrets.DOCRENDER_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install
+        run: pip install -r engine/requirements.txt
+
+      - name: Reconcile
+        run: python engine/bin/reconcile_binders.py content --write | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit chain edits
+        working-directory: content
+        run: |
+          if git diff --quiet; then
+            echo "No chain edits."
+            exit 0
+          fi
+          git config user.name "docrender-bot"
+          git config user.email "docrender-bot@users.noreply.github.com"
+          git commit -am "binders: reconcile claims into chains (bot)"
+          git pull --rebase origin main
+          git push origin HEAD:main
