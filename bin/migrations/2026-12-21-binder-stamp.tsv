@@ -1,0 +1,161 @@
+path	id	binder
+REPO_PAGES/current-production-accessibility.md	current-production-accessibility	binder-front-of-house-procedures, binder-productions
+REPO_PAGES/current-production-egress.md	current-production-egress	binder-front-of-house-procedures, binder-productions
+REPO_PAGES/current-production-house.md	current-production-house	binder-front-of-house-procedures, binder-productions
+REPO_PAGES/current-production-timings.md	current-production-timings	binder-front-of-house-procedures, binder-productions
+REPO_PAGES/doc-asm-eval.md	doc-asm-eval	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/doc-binder-covers.md	doc-binder-covers	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/doc-callboard-headers.md	doc-callboard-headers	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/doc-competencies-asm.md	competencies-asm	binder-handbook-sm
+REPO_PAGES/doc-competencies-audio.md	competencies-audio	binder-handbook-audio
+REPO_PAGES/doc-competencies-ave.md	competencies-ave	binder-handbook-audio, binder-handbook-video
+REPO_PAGES/doc-competencies-core.md	doc-core-competencies	binder-people-roles
+REPO_PAGES/doc-competencies-costumes.md	competencies-costumes	binder-handbook-costumes
+REPO_PAGES/doc-competencies-he.md	competencies-he	binder-handbook-he
+REPO_PAGES/doc-competencies-lighting.md	competencies-lighting	binder-handbook-he
+REPO_PAGES/doc-competencies-props.md	competencies-props	binder-handbook-props
+REPO_PAGES/doc-competencies-psm.md	competencies-psm	binder-handbook-sm
+REPO_PAGES/doc-competencies-scenic.md	competencies-scenic	binder-handbook-scenic
+REPO_PAGES/doc-content-disclosure.md	doc-content-disclosure	binder-production-accessibility
+REPO_PAGES/doc-crew-call.md	doc-crew-call	binder-production-management
+REPO_PAGES/doc-drawing-archival-recording.md	doc-drawing-archival-recording	binder-handbook-video, binder-handbook-audio
+REPO_PAGES/doc-drawing-egress.md	doc-drawing-egress	binder-production-management
+REPO_PAGES/doc-dropbox.md	doc-dropbox	binder-production-management
+REPO_PAGES/doc-info-sheet.md	doc-info-sheet	binder-production-management
+REPO_PAGES/doc-inventory-todd-dimmer-rack.md	doc-inventory-todd-dimmer-rack	binder-venues-inventory, binder-handbook-he
+REPO_PAGES/doc-letterhead.md	doc-letterhead	binder-production-management
+REPO_PAGES/doc-light-plot-prelim.md	doc-light-plot-prelim	binder-handbook-he
+REPO_PAGES/doc-light-plot.md	doc-light-plot	binder-handbook-he
+REPO_PAGES/doc-performance-report.md	doc-performance-report	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/doc-production-calendar.md	doc-production-calendar	binder-production-management
+REPO_PAGES/doc-psm-eval.md	doc-psm-eval	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/doc-psm-welcome-email.md	doc-psm-welcome-email	binder-handbook-sm
+REPO_PAGES/doc-rehearsal-report.md	doc-rehearsal-report	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/doc-responsibilites-scene-shop-asst.md	responsibilties-scene-shop-assistant	binder-handbook-scenic
+REPO_PAGES/doc-responsibilities-and-roles.md	doc-responsibilities-and-roles	binder-people-roles
+REPO_PAGES/doc-responsibilties-asst-ave.md	responsibilties-assistant-ave	binder-handbook-audio, binder-handbook-video
+REPO_PAGES/doc-responsibilties-asst-he.md	responsibilties-asst-he	binder-handbook-he
+REPO_PAGES/doc-responsibilties-ave.md	responsibilties-ave	binder-handbook-audio, binder-handbook-video
+REPO_PAGES/doc-responsibilties-he.md	responsibilties-he	binder-handbook-he
+REPO_PAGES/doc-season-brochure.md	doc-season-brochure	binder-front-of-house-procedures
+REPO_PAGES/doc-staff-meeting-agenda.md	doc-staff-meeting-agenda	binder-production-management
+REPO_PAGES/doc-strike-plan-spac.md	doc-strike-plan-spac	binder-productions
+REPO_PAGES/doc-visit-itinerary.md	doc-visit-itinerary	binder-production-management
+REPO_PAGES/email-meet-and-greet.md	email-meet-and-greet	binder-production-management
+REPO_PAGES/event-academic-fair.md	event-academic-fair	binder-production-management
+REPO_PAGES/event-class-showings.md	event-class-showings	binder-production-management
+REPO_PAGES/event-dress-rehearsal.md	event-dress-rehearsal	binder-production-management
+REPO_PAGES/event-postmortem.md	event-postmortem	binder-production-management
+REPO_PAGES/event-rehearsal-last-todd.md	event-rehearsal-last-todd	binder-production-management
+REPO_PAGES/event-rehearsal-put-in.md	event-rehearsal-put-in	binder-production-management
+REPO_PAGES/event-strike-sm.md	event-strike-sm	binder-handbook-sm
+REPO_PAGES/event-strike.md	event-strike	binder-production-management, binder-productions
+REPO_PAGES/event-tech-pre-flow.md	event-tech-pre-flow	binder-production-management, binder-productions
+REPO_PAGES/event-tech-sessions.md	event-tech-sessions	binder-production-management, binder-productions
+REPO_PAGES/event-tech-setup.md	event-tech-setup	binder-production-management, binder-productions
+REPO_PAGES/form-foh-report.md	form-foh-report	binder-front-of-house-procedures
+REPO_PAGES/form-playbill-special-thanks.md	form-playbill-special-thanks	binder-show-program-playbill
+REPO_PAGES/form-rehearsal-report.md	form-rehearsal-report	binder-handbook-sm, binder-docs-sm
+REPO_PAGES/guide-pm-daily.md	guide-pm-daily	binder-production-management
+REPO_PAGES/inventory-asm-tech-kit.md	inventory-asm-tech-kit	binder-handbook-sm
+REPO_PAGES/inventory-audio-inputs.md	inventory-audio-inputs	binder-venues-inventory, binder-handbook-audio
+REPO_PAGES/inventory-audio.md	inventory-audio	binder-venues-inventory, binder-handbook-audio
+REPO_PAGES/inventory-scenic.md	inventory-scenic	binder-venues-inventory, binder-handbook-scenic
+REPO_PAGES/inventory-sm.md	inventory-sm	binder-handbook-sm, binder-venues-inventory
+REPO_PAGES/inventory-soft-goods.md	inventory-soft-goods	binder-venues-inventory, binder-handbook-scenic
+REPO_PAGES/inventory-software.md	inventory-software	binder-venues-inventory
+REPO_PAGES/inventory-wenger-riser-and-leg.md	inventory-wenger-riser-and-leg	binder-venues-inventory, binder-handbook-scenic
+REPO_PAGES/lx-hang-prep.md	lx-hang-prep	binder-handbook-he
+REPO_PAGES/lx-hang-procedures.md	lx-hang-procedures	binder-handbook-he
+REPO_PAGES/person-cl.md	person-cl	binder-people-roles
+REPO_PAGES/person-cm.md	person-cm	binder-people-roles
+REPO_PAGES/person-maw.md	person-maw	binder-people-roles
+REPO_PAGES/person-mr.md	person-mr	binder-people-roles
+REPO_PAGES/person-nm.md	person-nm	binder-people-roles
+REPO_PAGES/policy-about-smith-lobby.md	policy-about-smith-lobby	binder-venues-inventory
+REPO_PAGES/policy-about-smith-theatre.md	policy-about-smith-theatre	binder-venues-inventory
+REPO_PAGES/policy-about-todd-lobby.md	policy-about-todd-lobby	binder-venues-inventory
+REPO_PAGES/policy-about-todd-theatre.md	policy-about-todd-theatre	binder-venues-inventory
+REPO_PAGES/policy-access-emergency-handbook.md	policy-access-emergency-handbook	binder-front-of-house-procedures
+REPO_PAGES/policy-access-online-calendars.md	policy-access-online-calendars	binder-front-of-house-procedures
+REPO_PAGES/policy-access-the-bible.md	policy-access-the-bible	binder-front-of-house-procedures
+REPO_PAGES/policy-accessibility-asl.md	policy-accessibility-asl	binder-production-accessibility
+REPO_PAGES/policy-accessibility-wheel-chair.md	policy-accessibility-wheel-chair	binder-production-accessibility
+REPO_PAGES/policy-archival-docs-lx.md	policy-archival-docs-lx	binder-handbook-he
+REPO_PAGES/policy-archival-recording.md	policy-archival-recording	binder-handbook-video, binder-handbook-audio
+REPO_PAGES/policy-asl-box-office.md	policy-asl-box-office	binder-production-accessibility, binder-front-of-house-procedures
+REPO_PAGES/policy-asl-lx.md	policy-asl-lx	binder-production-accessibility, binder-handbook-he
+REPO_PAGES/policy-asl-sm.md	policy-asl-sm	binder-production-accessibility, binder-handbook-sm
+REPO_PAGES/policy-box-office-accounts.md	policy-box-office-accounts	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-clover-machine.md	policy-box-office-clover-machine	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-outgoing-message.md	policy-box-office-outgoing-message	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-performance.md	policy-box-office-performance	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-phone.md	policy-box-office-phone	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-prep-work.md	policy-box-office-prep-work	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-purchasing-tickets.md	policy-box-office-purchasing-tickets	binder-front-of-house-procedures
+REPO_PAGES/policy-box-office-ticket-marking.md	policy-box-office-ticket-marking	binder-front-of-house-procedures
+REPO_PAGES/policy-comp-production-tickets.md	policy-comp-production-tickets	binder-front-of-house-procedures
+REPO_PAGES/policy-comp-ticket-processing.md	policy-comp-ticket-processing	binder-front-of-house-procedures
+REPO_PAGES/policy-dumspter.md	policy-dumspter	binder-handbook-scenic
+REPO_PAGES/policy-equipment-lending.md	policy-equipment-lending	binder-production-management
+REPO_PAGES/policy-foh-performance.md	policy-foh-performance	binder-front-of-house-procedures
+REPO_PAGES/policy-foh-prep-work.md	policy-foh-prep-work	binder-front-of-house-procedures
+REPO_PAGES/policy-microsoft-word-download.md	policy-microsoft-word-download	binder-production-management
+REPO_PAGES/policy-org-chart-lx.md	policy-org-chart-lx	binder-handbook-he
+REPO_PAGES/policy-performance-late-seating.md	policy-performance-late-seating	binder-front-of-house-procedures
+REPO_PAGES/policy-performance-pre-flow.md	policy-performance-pre-flow	binder-front-of-house-procedures
+REPO_PAGES/policy-production-photos.md	policy-production-photos	binder-production-management
+REPO_PAGES/policy-smith-theatre-design-constraints.md	policy-smith-theatre-design-constraints	binder-venues-inventory
+REPO_PAGES/policy-smith-theatre-rigging-details.md	policy-smith-theatre-rigging-details	binder-venues-inventory
+REPO_PAGES/policy-smith-vog.md	policy-smith-vog	binder-handbook-audio
+REPO_PAGES/policy-spac-backstage-lobby-monitoring.md	policy-spac-backstage-lobby-monitoring	binder-venues-inventory
+REPO_PAGES/policy-spac-box-office-lockbox.md	policy-spac-box-office-lockbox	binder-front-of-house-procedures
+REPO_PAGES/policy-spac-paradigm-panel.md	policy-spac-paradigm-panel	binder-handbook-he
+REPO_PAGES/policy-tech-psm-audio-cue-view.md	policy-tech-psm-audio-cue-view	binder-handbook-sm
+REPO_PAGES/policy-tech-psm-lx-cue-viewer.md	policy-tech-psm-lx-cue-viewer	binder-handbook-sm
+REPO_PAGES/program-asl-interpretted-performance.md	program-asl-interpretted-performance	binder-production-accessibility
+REPO_PAGES/program-drawings-pm-does.md	program-drawings-pm-does	binder-production-management
+REPO_PAGES/program-program-talking-points.md	program-program-talking-points	binder-show-program-playbill
+REPO_PAGES/program-psm-calling-station.md	program-psm-calling-station	binder-handbook-sm
+REPO_PAGES/program-spac-tour.md	program-spac-tour	binder-venues-inventory
+REPO_PAGES/report-contact-sheet.md	report-contact-sheet	binder-people-roles
+REPO_PAGES/report-people-artistic-creative.md	report-people-artistic-creative	binder-people-roles, binder-show-program-playbill
+REPO_PAGES/report-people-production-course-support.md	report-people-production-course-support	binder-people-roles, binder-show-program-playbill
+REPO_PAGES/report-people-production.md	report-people-production	binder-people-roles, binder-show-program-playbill
+REPO_PAGES/report-people-uritp-staff.md	report-people-uritp-staff	binder-people-roles, binder-show-program-playbill
+REPO_PAGES/role-ad.md	role-ad	binder-people-roles
+REPO_PAGES/role-designer-lx.md	role-designer-lx	binder-handbook-he
+REPO_PAGES/role-director.md	role-director	binder-people-roles
+REPO_PAGES/role-groupings.md	role-groupings	binder-people-roles
+REPO_PAGES/role-he.md	role-he	binder-handbook-he
+REPO_PAGES/role-instructor-intro-to-sound.md	role-instructor-intro-to-sound	binder-handbook-audio, binder-courses
+REPO_PAGES/role-one-acts-stage-manager.md	role-one-acts-stage-manager	binder-handbook-sm
+REPO_PAGES/role-pm.md	role-pm	binder-people-roles
+REPO_PAGES/role-progression-stage-management.md	role-progression-stage-management	binder-handbook-sm
+REPO_PAGES/role-prop-shop-super.md	role-prop-shop-super	binder-handbook-props
+REPO_PAGES/role-psm.md	role-psm	binder-handbook-sm
+REPO_PAGES/role-theatre-administrator.md	role-theatre-administrator	binder-people-roles
+REPO_PAGES/role-theatre-intern.md	role-theatre-intern	binder-people-roles
+REPO_PAGES/run-sheet-audio.md	run-sheet-audio	binder-handbook-audio
+REPO_PAGES/run-sheet-foh-postshow.md	run-sheet-foh-postshow	binder-front-of-house-procedures
+REPO_PAGES/run-sheet-foh-pre-and-show.md	run-sheet-foh-pre-and-show	binder-front-of-house-procedures
+REPO_PAGES/run-sheet-foh.md	run-sheet-foh	binder-front-of-house-procedures
+REPO_PAGES/run-sheet-lx.md	run-sheet-lx	binder-handbook-he
+REPO_PAGES/run-sheet-prostaff.md	run-sheet-prostaff	binder-production-management
+REPO_PAGES/run-sheet-scenic.md	run-sheet-scenic	binder-handbook-scenic
+REPO_PAGES/run-sheet-sm.md	run-sheet-sm	binder-handbook-sm
+REPO_PAGES/run-sheet-tech-checks.md	run-sheet-tech-checks	binder-production-management
+REPO_PAGES/run-sheet-video.md	run-sheet-video	binder-handbook-video
+REPO_PAGES/schedule-general-performance.md	schedule-general-performance	binder-front-of-house-procedures
+REPO_PAGES/spec-focusrite.md	MISSING	binder-handbook-audio
+REPO_PAGES/spec-h5-zoom.md	h5-studio	binder-handbook-audio
+REPO_PAGES/spec-rode-wx-pro.md	spec-rode-wx-pro	binder-handbook-audio
+REPO_PAGES/tech-setup-audio.md	tech-setup-audio	binder-handbook-audio
+REPO_PAGES/tech-setup-comms.md	event-tech-setup-comms	binder-handbook-audio
+REPO_PAGES/tech-setup-lx.md	tech-setup-lx	binder-handbook-he
+REPO_PAGES/tech-setup-pm.md	tech-setup-pm	binder-production-management
+REPO_PAGES/tech-setup-scenic-props.md	tech-setup-scenic-props	binder-handbook-scenic, binder-handbook-props
+REPO_PAGES/tech-setup-sm.md	tech-setup-sm	binder-handbook-sm
+REPO_PAGES/tech-setup-video.md	tech-setup-video	binder-handbook-video
+REPO_PAGES/EXTERNAL/x-uritp-resources.md	x-uritp-resources	binder-production-management
+REPO_PAGES/info-dates/index.md	production-info-dates	binder-production-management
