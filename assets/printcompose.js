@@ -2,7 +2,9 @@
  * this header keeps only the rules the code below must obey.
  *
  * Pick several articles, order them, print as ONE document. Opened from the
- * printer panel ("Compose...") or `#compose`.
+ * print window (printmenu.js: "Pick pages by hand") or `#compose`. `show()` is
+ * the print window's door: it skips the stack and goes straight to the preview
+ * (specs/print-menu.md).
  *
  * ⭐ window.print() prints one document, so the composer FETCHES each article's
  * built HTML and stitches the bodies into ONE <article class="md-content__inner
@@ -22,10 +24,8 @@
  * 📄 EACH ARTICLE KEEPS ITS LETTERHEAD AND FOOT; only screen-only
  * `.buildstamp--foot` is stripped. The cover borrows the first letterhead.
  *
- * 📚 PRESETS (binder-type.md B9): `binders.json` from docrender/binder.py lists
- * `type: binder` pages and programs with `export: [packet]`, each with a `kind`,
- * plus an {url: id} map, so "Copy as binder" returns real `chain:` ids. Section
- * entries carry no `loc` and are skipped here. Missing file = no presets row.
+ * 📚 PRESETS: `binders.json` (docrender/binder.py). Section entries carry no
+ * `loc` and are skipped. Missing file = no presets row.
  *
  * State: sessionStorage (dies with the tab).
  */
@@ -224,7 +224,7 @@
       document.documentElement.classList.add("dr-compose-on");
       var note = r.skipped.length ? " \u00b7 skipped: " + r.skipped.join("; ") : "";
       var pr = btn("dr-compose__btn", "Print", null, "Print");
-      var ed = btn("dr-compose__btn dr-compose__btn--quiet", "Back to the stack", null, "Edit stack");
+      var ed = btn("dr-compose__btn dr-compose__btn--quiet", "Change which pages are in it", null, "Edit pages");
       var ex = btn("dr-compose__btn dr-compose__btn--quiet", "Leave the composed document", null, "Exit");
       pr.addEventListener("click", function () { window.print(); });
       ed.addEventListener("click", function () { open(); });
@@ -244,6 +244,18 @@
     built = bar = null;
     document.documentElement.classList.remove("dr-compose-on");
     if (!quiet) window.scrollTo(0, 0);
+  }
+
+  /* The print window's door (printmenu.js): no stack screen, straight to the
+   * preview. Pages not on this site are dropped; none left = a real error. */
+  function show(locs, title) {
+    return library().then(function () {
+      S.stack = (locs || []).filter(function (l) { return BYLOC[l] !== undefined; });
+      S.title = title || "";
+      save();
+      if (!S.stack.length) throw new Error("none of those pages are on this site");
+      return preview();
+    });
   }
 
   // ---------------------------------------------------------------- the view
@@ -428,6 +440,7 @@
   // ---------------------------------------------------------------- open/close
   function open() {
     if (!view) build();
+    titleEl.value = S.title;
     view.hidden = false;
     document.documentElement.classList.add("dr-compose-lock");
     status("Loading the page list\u2026");
@@ -441,7 +454,7 @@
     if (location.hash === "#compose") history.replaceState(null, "", location.pathname + location.search);
   }
 
-  window.drPrintCompose = { open: open, close: close };
+  window.drPrintCompose = { open: open, close: close, show: show };
   function hash() { if (location.hash === "#compose") open(); }
   window.addEventListener("hashchange", hash);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hash); else hash();
