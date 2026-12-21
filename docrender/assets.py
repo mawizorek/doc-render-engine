@@ -180,12 +180,9 @@ _ALIGN_ASSETS = ("align.css",)
 #: also low: these are `.dr-gloss` / `[data-role-print]` rules that match nothing
 #: at all on a site with no roles.
 #:
-#: ⭐ POSITION FREE, said out loud so nobody later defends it. The only selector it
-#: shares with any other sheet is `.md-typeset a`, and it sets `position` there
-#: while nothing else does -- so there is no selector-and-property PAIR in either
-#: medium. Its print half needs no group position either: every declaration in it
-#: carries `!important`, because print-flow.css's `display: revert !important` has
-#: already beaten a plain rule twice in this feature family.
+#: ⭐ POSITION FREE: its only shared selector is `.md-typeset a`, where it alone
+#: sets `position`; every print declaration carries `!important` (print-flow.css's
+#: `display: revert !important` has beaten a plain rule twice in this family).
 _GLOSS_ASSETS = ("gloss.css",)
 
 #: THE PROGRAM PACKET (BUILD 10, 2026-08-30). The export button on screen; the
@@ -229,12 +226,8 @@ _PACKET_ASSETS = ("packet.css", "print-packet.css")
 #: COLOUR ALONE -- `$clr-green-a400` measures 1.35:1 on that same row, and the
 #: distinction dies outright on a greyscale printer.
 #:
-#: ⭐ (2) IS THE ONE THAT MATTERED. This engine's whole reason for a clickable
-#: checkbox is Michael's worksheet: *"whatever isn't checked off is what I need to
-#: order."* A printed sheet whose two states differ only in hue cannot express
-#: that -- and `base.css` had already written the general rule for `docrender-dead`
-#: (*"unclickable is not a cue, it is the ABSENCE of one"*). Same law, second
-#: element.
+#: ⭐ (2) IS THE ONE THAT MATTERED: Michael's worksheet (*"whatever isn't checked
+#: off is what I need to order"*) needs the two states to differ without colour.
 #:
 #: ⚠️ UNCONDITIONAL, like every group but the router's (D3). A task list is body
 #: markup, so no frontmatter scan can see it, and the cost of being wrong is a few
