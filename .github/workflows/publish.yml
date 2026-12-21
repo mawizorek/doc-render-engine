@@ -97,12 +97,18 @@ jobs:
     # parallel — they are different refs in different repos and have never been
     # able to conflict with each other.
     #
+    # 🔴 RENAMED `gh-pages-*` -> `deploy-*` ON 2026-12-21, IN BOTH FILES AT ONCE.
+    # Full reason in build.yml: `gh-pages-theatre` was held by a ghost job GitHub
+    # never released, so every theatre job since August queued with no runner and
+    # was cancelled by the next run. That is the "theatre hang". A new name is a
+    # new lock.
+    #
     # `cancel-in-progress: false` IS THE POINT, not a default worth skimming: a
     # queued run WAITS its turn. Cancelling would let a five-minute cron kill a
     # deliberate human publish mid-push, which is a worse failure than the one
     # this fixes.
     concurrency:
-      group: gh-pages-${{ inputs.site }}
+      group: deploy-${{ inputs.site }}
       cancel-in-progress: false
 
     # Matches build.yml. A hung render holds a runner 6h on the default ceiling.

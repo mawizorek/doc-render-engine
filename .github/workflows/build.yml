@@ -141,6 +141,12 @@ jobs:
     #      finished as its slowest job -- so the Actions tab read as "the cron
     #      is stuck" when the cron was the one part that was fine.
     #
+    # 🔴 2026-12-21: SINCE THEN THE THEATRE RENDER HAS NOT RUN AT ALL. Every
+    # theatre job in the API shows zero steps and no runner: it queued on its
+    # concurrency group and was cancelled by the next run's arrival. The "hang"
+    # on the Actions tab for four months was a LOCK, not the renderer. See the
+    # concurrency block below.
+    #
     # GENERALISABLE, and the real lesson: fail-fast: false isolates FAILURE
     # between matrix rows. It does not isolate TIME. One row that never returns
     # still holds the run open, still holds a runner, and still paints the whole
@@ -224,8 +230,23 @@ jobs:
     #
     # `cancel-in-progress: false` is deliberate: a queued run waits instead of
     # killing whatever is mid-push.
+    #
+    # =====================================================================
+    # 🔴 RENAMED gh-pages-* -> deploy-* ON 2026-12-21 (BOTH FILES, ONE COMMIT)
+    # =====================================================================
+    # A concurrency group holds ONE running job and ONE pending job. A newer
+    # pending job REPLACES the older one, which GitHub reports as "cancelled".
+    # `gh-pages-theatre` was held by a job GitHub never released (the 08-05
+    # hang is the likely origin), so every theatre job since queued behind it,
+    # never got a runner, and was cancelled by the next push or poll. The API
+    # shows it plainly: theatre `steps: []`, `runner_id: 0`, every run, while
+    # the other five rows render and deploy in seconds.
+    #
+    # ⚑ A NEW NAME IS A NEW LOCK, which is the only fix available without an
+    # authenticated cancel. If a row ever shows zero steps and no runner again,
+    # suspect the GROUP before the renderer.
     concurrency:
-      group: gh-pages-${{ matrix.instance }}
+      group: deploy-${{ matrix.instance }}
       cancel-in-progress: false
 
     env:
