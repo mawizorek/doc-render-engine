@@ -2,8 +2,13 @@
 
 🚦 GATED. Does nothing unless the site's `site.yml` says `nav_source: binders`.
 Until then `bindertree.shadow()` (stage 00c) only REPORTS the sidebar this would
-draw. Flip the key on a PREVIEW publish first: as of 2026-12-20 this has never
-run inside a real MkDocs build.
+draw.
+
+⚠️ LENIENT BY DEFAULT ONCE LIVE (Dexter, 2026-12-20). Dead ids, missing
+binders, cycles and the old flag are REPORTED and skipped, and the build goes
+on. Add `nav_strict: true` to site.yml to make them abort (N6/N9 as written).
+Why: a red build freezes every content edit on the site, and the first live
+flip happened mid-sweep, before the shadow report had ever been read.
 
 Runs at stage 00, straight after instance.py sorts the folder tree, so every
 later on_nav stage (prune, shape, seal, settle, chain) works on the binder tree
@@ -47,7 +52,7 @@ def swap(nav_obj, files):
         return nav_obj
     from mkdocs.structure.nav import Link, Section
 
-    got = bindertree.build(strict=True)
+    got = bindertree.build(strict=state.INSTANCE.get("nav_strict") is True)
     tree, home = got["binders"], got["home"]
     if bindertree.ROOT not in tree:
         state.note("missing_required", "`nav_source: binders` but no `" + bindertree.ROOT
