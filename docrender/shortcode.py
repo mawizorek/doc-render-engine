@@ -5,20 +5,22 @@
 Every page with an `id:` is SERVED at a short code at the site root:
 
     xt_id:   optional frontmatter. If it is set, valid and unique, it IS the
-             code. Meant to mirror an external record id (a ClickUp task id,
-             a FileMaker key) so a page and its database row share a handle.
-             No history is kept for it: change it and the old xt URL dies.
-    default  5 characters computed from the `id`: sha256, base-31, alphabet
-             without lookalikes (no 0 1 i l o). Same id = same code, forever.
+             code. Meant to mirror an external record id (a FileMaker key, a
+             ClickUp task id) so a page and its database row share a handle.
+             No history is kept for it: change it and the previous xt URL dies.
+    default  5 characters computed from the `id`: the first 48 bits of
+             sha256, base-31, alphabet without lookalikes (no 0 1 i l o).
+             Same id = same code, forever. CONTRACT for outside readers
+             (FileMaker): specs/short-urls.md section C.
 
-Every other address the page has had FORWARDS to the served one, written as
-small redirect pages after the build (stage 09):
+Every ALTERNATE address keeps working and forwards to the served one, written
+as small redirect pages after the build (stage 09):
 
     the folder path   where the file sits now, e.g. REPO_PAGES/doc-x/
     the id            <id>/
     the 5-char code   only when an xt_id took the served slot
 
-So printed QR codes, bookmarks and `@id`-style hand links keep working.
+So printed QR codes, bookmarks and hand-typed paths keep working.
 
 COLLISIONS NEVER GUESS. A served code that clashes with another page's served
 code, forwarding path or a top-level folder keeps its folder URL for this build
@@ -30,10 +32,6 @@ skipped (reported).
 
 ⚠️ QR CODES encode the SERVED url. A page that prints a QR from its xt_id url
 loses it if the xt_id is ever removed. Pin the xt_id before printing.
-
-⚠️ FOLDER MOVES: forwarding covers where a file sits NOW. Before the REPO_PAGES
-flatten, the 2026-12-20 snapshot (gh-pages 6acb876, doc-index.json) has to be
-imported as extra forwards, or pre-flatten paths die. Not built yet.
 """
 
 from __future__ import annotations
@@ -41,6 +39,7 @@ from __future__ import annotations
 import hashlib
 import html
 import os
+import posixpath
 import re
 
 from . import state
@@ -62,7 +61,10 @@ def enabled() -> bool:
 
 def code_for(page_id: str) -> str:
     """The 5-char code for an id. Pure function: same id, same code."""
-    n = int.from_bytes(hashlib.sha256(page_id.encode("utf-8")).digest(), "big")
+    # First 6 bytes only (48 bits): exact in FileMaker's 15-digit numbers and in
+    # JavaScript doubles, so any reader can recompute a code without bignums.
+    # 31**5 is about 2**24.8, so 48 bits loses nothing. CONTRACT: specs/short-urls.md.
+    n = int.from_bytes(hashlib.sha256(page_id.encode("utf-8")).digest()[:6], "big")
     out = []
     for _ in range(LENGTH):
         n, r = divmod(n, len(ALPHABET))
@@ -180,12 +182,12 @@ def _stub(target_rel: str, canonical: str) -> str:
             "<link rel=\"canonical\" href=\"" + c + "\">"
             "<meta http-equiv=\"refresh\" content=\"0; url=" + t + "\">"
             "<script>location.replace(\"" + t + "\"+location.search+location.hash)</script>"
-            "<title>Moved</title></head><body><a href=\"" + t + "\">This page moved.</a>"
+            "<title>Opening…</title></head><body><a href=\"" + t + "\">Open this page.</a>"
             "</body></html>\n")
 
 
 def write_forwards(config) -> int:
-    """Stage 09 add-on (on_post_build): write a redirect page at every old address."""
+    """Stage 09 add-on (on_post_build): write a redirect page at every alternate address."""
     if not FORWARD:
         return 0
     site_dir = str(_get(config, "site_dir") or "")

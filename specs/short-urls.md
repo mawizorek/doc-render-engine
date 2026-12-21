@@ -1,14 +1,15 @@
 # short-urls
 
-Status: BUILT 2026-12-21, gated off (`short_urls: true` in site.yml turns it on). Never run in a real build yet.
+Status: BUILT 2026-12-21, ON for uritp (`short_urls: true` in site.yml). The first real build is pending.
 
 Rulings (Michael, 2026-12-20 and 12-21):
 
-- **S1.** The short code is the served URL, on screen and in print. The long `id` lives in the repo and frontmatter only.
+- **S1.** The short code is the DEFAULT address, the one on screen and in print. The folder path and the `id` are **alternate** addresses that keep working.
 - **S2.** Default code = 5 characters computed from the `id`. Alphabet without lookalikes: `23456789abcdefghjkmnpqrstuvwxyz`.
-- **S3.** Optional `xt_id:` frontmatter. If it's set, valid and unique, it is the code. It's meant to match an external record id (a ClickUp task id, a FileMaker key). No history is kept for it.
-- **S4.** Forwarding addresses: the folder path, the `id`, and the 5-char code when an `xt_id` displaced it.
+- **S3.** Optional `xt_id:` frontmatter. If it's set, valid and unique, it is the code. It's meant to match an external record id (a FileMaker key, a ClickUp task id). No history is kept for it.
+- **S4.** Alternate addresses that forward: the folder path, the `id`, and the 5-char code when an `xt_id` displaced it.
 - **S5.** The build checks collisions and never guesses. A clashing page keeps its folder URL and gets reported. Pin an `xt_id` to fix it.
+- **S10.** The page database lives in **FileMaker** (MAWnster), not ClickUp. ClickUp is project management, not record tracking. This retires the ClickUp mirror (`clickup-mirror.md`) as the page database.
 
 Dexter's calls:
 
@@ -16,6 +17,32 @@ Dexter's calls:
 - **S7.** The home page stays `/`. Pages without an `id` keep their folder URL and get counted.
 - **S8.** QR codes encode the served URL. Pin the `xt_id` before printing a QR from it.
 - **S9.** Forwards are written as static redirect pages (meta refresh + JS, canonical, noindex) at stage 09. They never overwrite a real page.
+- **S11.** The code uses the first 48 bits of the hash, so FileMaker and JavaScript can recompute it exactly without big numbers. Changed 2026-12-21, before any short URL had been served or printed.
+
+## C. Contract for outside readers (FileMaker)
+
+The engine publishes no map from code to file, because that would be a public directory. A reader with the repo recomputes the code instead:
+
+1. Take the page's `id:` exactly as written. Encode it as UTF-8.
+2. SHA-256 it and keep the first 12 hex characters (6 bytes). Read those as one integer `n` (it stays under 2^48).
+3. Do this 5 times: `r = mod(n; 31)`, append `ALPHABET[r]` (0-based), then `n = div(n; 31)`.
+4. The 5 characters in the order produced are the code.
+5. If the file has a valid `xt_id:`, the served code is the xt_id instead.
+
+FileMaker: `Left ( HexEncode ( CryptDigest ( id ; "SHA256" ) ) ; 12 )`, then convert the hex to a number and run the loop in `While()`. 48 bits fits FileMaker's exact integers.
+
+Test vectors. Refuse to sync if any of these don't match:
+
+```
+id                          first 12 hex    n                  code
+binder-root                 a977d9cdb9e2    186332220340706    4phnr
+binder-departments          2dd7225d9fa2    50402017779618     2h4dw
+policy-emergency-contacts   2a967eb64fc4    46825859338180     8r4nq
+URITP-PRP                   0c9564260bfc    13835769875452     pu6cm
+a                           ca978112ca1b    222752054364699    sqpwv
+```
+
+Served URL = `<site_url><code>/`. Alternate addresses = `<site_url><folder path>/` and `<site_url><id>/`.
 
 Not built yet:
 
