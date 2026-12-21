@@ -1,0 +1,191 @@
+action	path	id	new_path	binder	fix
+retire	00-authoring/folder-naming.md	folder-naming			
+retire	00-authoring/index-template.md	uritp-index-template			
+retire	00-authoring/test-hover-inline.md	test-hover-inline			
+move	00-authoring/vwx-base-file/classes.md	base-vwx-classes	REPO_PAGES/base-vwx-classes.md	binder-venues-inventory, binder-handbook-scenic, binder-handbook-he	
+move	00-authoring/vwx-base-file/index.md	base-vwx-smith-theatre	REPO_PAGES/base-vwx-smith-theatre.md	binder-venues-inventory, binder-handbook-scenic, binder-handbook-he	
+move	00-authoring/vwx-base-file/layers.md	base-vwx-layers	REPO_PAGES/base-vwx-layers.md	binder-venues-inventory, binder-handbook-scenic, binder-handbook-he	
+retire	class-lx-lab-today.md	class-lx-lab-today			
+move	courses/course-info/index.md	course-info	REPO_PAGES/course-info.md	binder-courses	
+move	courses/course-info/thtr100-playwriting.md	course-playwriting	REPO_PAGES/course-playwriting.md	binder-courses	
+move	courses/course-info/thtr101-intro-to-theatre.md	course-intro-to-theatre	REPO_PAGES/course-intro-to-theatre.md	binder-courses	
+move	courses/course-info/thtr110-theatre-and-cultural-context.md	course-theatre-cultural-context	REPO_PAGES/course-theatre-cultural-context.md	binder-courses	
+move	courses/course-info/thtr120-production-experience.md	course-production-experience	REPO_PAGES/course-production-experience.md	binder-courses	
+move	courses/course-info/thtr121-technical-theater.md	course-technical-theater	REPO_PAGES/course-technical-theater.md	binder-courses	
+move	courses/course-info/thtr122-costume-production.md	course-costume-production	REPO_PAGES/course-costume-production.md	binder-courses	
+move	courses/course-info/thtr123-intro-to-lighting-for-the-stage.md	course-intro-to-lx	REPO_PAGES/course-intro-to-lx.md	binder-courses	
+move	courses/course-info/thtr124-intro-to-sound.md	course-intro-to-sound	REPO_PAGES/course-intro-to-sound.md	binder-courses	
+move	courses/course-info/thtr130-intro-to-design.md	course-intro-to-design	REPO_PAGES/course-intro-to-design.md	binder-courses	
+move	courses/course-info/thtr131-design-scenery.md	course-design-scenery	REPO_PAGES/course-design-scenery.md	binder-courses	
+move	courses/course-info/thtr132-design-costumes.md	course-design-costumes	REPO_PAGES/course-design-costumes.md	binder-courses	
+move	courses/course-info/thtr133-design-lighting.md	course-design-lighting	REPO_PAGES/course-design-lighting.md	binder-courses	
+move	courses/course-info/thtr134-design-sound.md	course-design-sound	REPO_PAGES/course-design-sound.md	binder-courses	
+move	courses/course-info/thtr140-acting-i.md	course-acting-1	REPO_PAGES/course-acting-1.md	binder-courses	
+move	courses/course-info/thtr141-consent-and-performance.md	course-consent-and-performance	REPO_PAGES/course-consent-and-performance.md	binder-courses	
+move	courses/course-info/thtr142-auditioning.md	course-auditioning	REPO_PAGES/course-auditioning.md	binder-courses	
+move	courses/course-info/thtr143-improvisation.md	course-improvisation	REPO_PAGES/course-improvisation.md	binder-courses	
+move	courses/course-info/thtr144-movement-for-the-actor.md	course-movement-for-the-actor	REPO_PAGES/course-movement-for-the-actor.md	binder-courses	
+move	courses/course-info/thtr145-the-actors-voice.md	course-the-actors-voice	REPO_PAGES/course-the-actors-voice.md	binder-courses	
+move	courses/course-info/thtr150-stage-combat.md	course-stage-combat	REPO_PAGES/course-stage-combat.md	binder-courses	
+move	courses/course-info/thtr151-acting-comedy.md	course-acting-comedy	REPO_PAGES/course-acting-comedy.md	binder-courses	
+move	courses/course-info/thtr152-acting-for-camera.md	course-acting-for-camera	REPO_PAGES/course-acting-for-camera.md	binder-courses	
+move	courses/course-info/thtr153-acting-with-objects.md	course-acting-with-objects	REPO_PAGES/course-acting-with-objects.md	binder-courses	
+move	courses/course-info/thtr180-directing.md	course-directing	REPO_PAGES/course-directing.md	binder-courses	
+move	courses/course-info/thtr200-advanced-playwriting.md	course-advanced-playwriting	REPO_PAGES/course-advanced-playwriting.md	binder-courses	
+move	courses/course-info/thtr220-advanced-production.md	course-advanced-production	REPO_PAGES/course-advanced-production.md	binder-courses	
+move	courses/course-info/thtr221-advanced-technical-theater.md	course-advanced-technical-theater	REPO_PAGES/course-advanced-technical-theater.md	binder-courses	
+move	courses/course-info/thtr223-advanced-lighting.md	course-advanced-lighting	REPO_PAGES/course-advanced-lighting.md	binder-courses	
+move	courses/course-info/thtr224-advanced-sound.md	course-advanced-sound	REPO_PAGES/course-advanced-sound.md	binder-courses	
+move	courses/course-info/thtr228-advanced-production-leadership.md	course-advanced-production-leadership	REPO_PAGES/course-advanced-production-leadership.md	binder-courses	
+move	courses/course-info/thtr240-acting-ii.md	course-acting-2	REPO_PAGES/course-acting-2.md	binder-courses	
+move	courses/course-info/thtr241-performing-as-patients.md	course-performing-as-patients	REPO_PAGES/course-performing-as-patients.md	binder-courses	
+move	courses/course-info/thtr242-musical-theater-performance.md	course-musical-theater-performance	REPO_PAGES/course-musical-theater-performance.md	binder-courses	
+move	courses/course-info/thtr260-topics-in-theater.md	course-topics-in-theater	REPO_PAGES/course-topics-in-theater.md	binder-courses	
+move	courses/course-info/thtr270-dance-for-the-actor.md	course-dance-for-the-actor	REPO_PAGES/course-dance-for-the-actor.md	binder-courses	
+move	courses/course-info/thtr290-plays-in-performance.md	course-plays-in-performance	REPO_PAGES/course-plays-in-performance.md	binder-courses	
+move	courses/course-info/thtr295-stage-management.md	course-stage-management	REPO_PAGES/course-stage-management.md	binder-courses	
+move	courses/course-info/thtr298-performance-lab.md	course-performance-lab	REPO_PAGES/course-performance-lab.md	binder-courses	
+move	courses/course-info/thtr299-stage-management-lab.md	course-stage-management-lab	REPO_PAGES/course-stage-management-lab.md	binder-courses	
+move	courses/course-info/thtr354-advanced-management-project.md	course-advanced-management-project	REPO_PAGES/course-advanced-management-project.md	binder-courses	
+move	courses/course-info/thtr360-special-projects-theatre.md	course-special-projects-theatre	REPO_PAGES/course-special-projects-theatre.md	binder-courses	
+move	courses/course-info/thtr391-independent-study.md	course-thtr-independent-study	REPO_PAGES/course-thtr-independent-study.md	binder-courses	
+move	courses/course-info/thtr392-practicum.md	course-thtr-practicum	REPO_PAGES/course-thtr-practicum.md	binder-courses	
+move	courses/current-term.md	current-term	REPO_PAGES/current-term.md	binder-courses	
+move	courses/index.md	courses	REPO_PAGES/courses.md	binder-courses	
+retire	courses/onboarding-programs/index.md	requirements			
+move	courses/onboarding-programs/prod-xp.md	program-onboarding-prod-xp	REPO_PAGES/program-onboarding-prod-xp.md	binder-courses, binder-production-management	
+move	courses/requirements/cluster-1.md	cluster-1	REPO_PAGES/cluster-1.md	binder-courses	
+move	courses/requirements/cluster-2.md	cluster-2	REPO_PAGES/cluster-2.md	binder-courses	
+move	courses/requirements/cluster-3.md	cluster-3	REPO_PAGES/cluster-3.md	binder-courses	
+move	courses/requirements/index.md	requirements	REPO_PAGES/requirements.md	binder-courses	
+move	courses/requirements/registrations-actors.md	registrations-actors	REPO_PAGES/registrations-actors.md	binder-courses	
+move	courses/requirements/registrations-sms.md	registrations-sms	REPO_PAGES/registrations-sms.md	binder-courses	
+move	courses/requirements/sm-certificate.md	sm-certificate	REPO_PAGES/sm-certificate.md	binder-courses	
+move	courses/requirements/theatre-major.md	theatre-major	REPO_PAGES/theatre-major.md	binder-courses	
+move	courses/requirements/theatre-minor.md	theatre-minor	REPO_PAGES/theatre-minor.md	binder-courses	
+move	guides/ave/index.md	guide-ave	REPO_PAGES/guide-ave.md	binder-handbook-audio, binder-handbook-video	
+retire	guides/designers/index.md	designers-guides			
+move	guides/designers/onboarding-designer-costume.md	onboarding-designer-costume	REPO_PAGES/onboarding-designer-costume.md	binder-handbook-costumes	
+move	guides/designers/onboarding-designer-lighting.md	onboarding-designer-lighting	REPO_PAGES/onboarding-designer-lighting.md	binder-handbook-he	
+move	guides/designers/onboarding-designer-scenic.md	onboarding-designer-scenic	REPO_PAGES/onboarding-designer-scenic.md	binder-handbook-scenic	
+move	guides/designers/onboarding-designer-video.md	onboarding-designer-video	REPO_PAGES/onboarding-designer-video.md	binder-handbook-video	
+move	guides/designers/onboarding-designer.md	onboarding-designer	REPO_PAGES/onboarding-designer.md	binder-production-management	
+move	guides/designers/vectorworks-drawings-from-model.md	vectorworks-drawings-from-model	REPO_PAGES/vectorworks-drawings-from-model.md	binder-handbook-scenic	
+move	guides/distribution-lists-head-electrician.md	distro-he	REPO_PAGES/distro-he.md	binder-handbook-he	
+move	guides/events/design-presentation-costumes.md	event-design-presentation-costume	REPO_PAGES/event-design-presentation-costume.md	binder-handbook-costumes, binder-production-management	
+move	guides/events/designer-run.md	event-designer-run	REPO_PAGES/event-designer-run.md	binder-production-management, binder-productions	
+move	guides/events/designer-trips/designer-trips.md	event-designer-trips	REPO_PAGES/event-designer-trips.md	binder-production-management	
+move	guides/events/first-rehearsal-setup.md	event-first-rehearsal-setup	REPO_PAGES/event-first-rehearsal-setup.md	binder-first-rehearsal, binder-production-management	
+move	guides/events/first-rehearsal.md	event-first-rehearsal	REPO_PAGES/event-first-rehearsal.md	binder-first-rehearsal, binder-production-management	
+retire	guides/events/index.md	events			
+move	guides/foh/house-speech/as-delivered/2025-04-npgc.md	hs-2025-04-npgc	REPO_PAGES/hs-2025-04-npgc.md	binder-front-of-house-procedures	
+move	guides/foh/house-speech/as-delivered/2026-02-thought-crime.md	hs-2026-02-thought-crime	REPO_PAGES/hs-2026-02-thought-crime.md	binder-front-of-house-procedures	
+move	guides/foh/house-speech/as-delivered/2026-03-one-acts.md	hs-2026-03-one-acts	REPO_PAGES/hs-2026-03-one-acts.md	binder-front-of-house-procedures	
+move	guides/foh/house-speech/as-delivered/2026-04-the-christians.md	hs-2026-04-the-christians	REPO_PAGES/hs-2026-04-the-christians.md	binder-front-of-house-procedures	
+move	guides/foh/house-speech/as-delivered/index.md	foh-house-speech-as-delivered	REPO_PAGES/foh-house-speech-as-delivered.md	binder-front-of-house-procedures	
+move	guides/foh/house-speech/index.md	foh-house-speech	REPO_PAGES/foh-house-speech.md	binder-front-of-house-procedures	
+move	guides/foh/index.md	foh-guides	REPO_PAGES/foh-guides.md	binder-front-of-house-procedures	
+retire	guides/index.md	guides			
+move	guides/one-acts/designer-checklist-lighting.md	designer-checklist-lighting	REPO_PAGES/designer-checklist-lighting.md	binder-handbook-he, binder-productions	
+move	guides/one-acts/designer-checklist-scenic.md	designer-checklist-scenic	REPO_PAGES/designer-checklist-scenic.md	binder-handbook-scenic, binder-productions	
+retire	guides/one-acts/index.md	one-acts			
+move	guides/pm/distribution-lists.md	distro-pm	REPO_PAGES/distro-pm.md	binder-production-management	
+move	guides/pm/index.md	pm-guides	REPO_PAGES/pm-guides.md	binder-production-management	
+move	guides/pm/onboarding/designers.md	onboarding-designers	REPO_PAGES/onboarding-designers.md	binder-production-management	
+move	guides/pm/onboarding/index.md	pm-onboarding	REPO_PAGES/pm-onboarding.md	binder-production-management	
+move	guides/pm/pm-courses/index.md	pm-courses	REPO_PAGES/pm-courses.md	binder-production-management	
+move	guides/pm/pm-courses/pm-thtr120.md	pm-thtr120	REPO_PAGES/pm-thtr120.md	binder-production-management, binder-courses	
+retire	guides/pm/pm-courses/pm-thtr296.md	pm-thtr120			
+move	guides/pm/pm-courses/production-lab.md	pm-production-lab	REPO_PAGES/pm-production-lab.md	binder-production-management, binder-courses	
+retire	guides/pm/production-meetings/index.md	pm-roduction-meetings			
+move	guides/pm/production-meetings/pm-availablity.md	pm-availability	REPO_PAGES/pm-availability.md	binder-production-management	rename-id:pm-availablity
+move	production/TIM-D/transcriptions/260814_ARLINE.md	transcription-260814-arline	REPO_PAGES/transcription-260814-arline.md	binder-productions	
+move	production/TIM-D/transcriptions/260814_BILL.md	transcription-260814-bill	REPO_PAGES/transcription-260814-bill.md	binder-productions	
+retire	production/TIM-D/transcriptions/index.md	time-transcriptions			
+retire	production/TIM-D/zOld/transcriptions/260814_ARLINE.md	transcription-260814-arline			
+retire	production/TIM-D/zOld/transcriptions/260814_BILL.md	transcription-260814-bill			
+move	production/TIM-D/zOld/transcriptions/260814_DIANE.md	transcription-260814-diane	REPO_PAGES/transcription-260814-diane.md	binder-productions	
+move	production/TIM-D/zOld/transcriptions/260814_HALINA.md	transcription-260814-halina	REPO_PAGES/transcription-260814-halina.md	binder-productions	
+move	production/TIM-D/zOld/transcriptions/260814_JIMMY.md	transcription-260814-jimmy	REPO_PAGES/transcription-260814-jimmy.md	binder-productions	
+move	production/TIM-D/zOld/transcriptions/260814_LEROY.md	transcription-260814-leroy	REPO_PAGES/transcription-260814-leroy.md	binder-productions	
+move	production/TIM-D/zOld/transcriptions/260814_MINNIE.md	transcription-260814-minnie	REPO_PAGES/transcription-260814-minnie.md	binder-productions	
+retire	production/TIM-D/zOld/transcriptions/index.md	time-transcriptions			
+move	production/scenic-brief.md	scenic-brief	REPO_PAGES/scenic-brief.md	binder-productions, binder-handbook-scenic	add-frontmatter
+move	guides/stage-management/handbook/intro/be-prepared-i.md	sm-be-prepared-i	REPO_PAGES/sm-be-prepared-i.md	binder-handbook-sm	
+move	guides/stage-management/handbook/intro/be-prepared-ii.md	sm-be-prepared-ii	REPO_PAGES/sm-be-prepared-ii.md	binder-handbook-sm	
+move	guides/stage-management/handbook/intro/doc-sm-what-is-a-stage-manager.md	doc-sm-what-is-a-stage-manager	REPO_PAGES/doc-sm-what-is-a-stage-manager.md	binder-handbook-sm	
+retire	guides/stage-management/handbook/intro/index.md	sm-intro			
+move	guides/stage-management/handbook/intro/know-your-resources.md	sm-know-your-resources	REPO_PAGES/sm-know-your-resources.md	binder-handbook-sm	
+move	guides/stage-management/handbook/intro/three-cardinal-rules.md	sm-cardinal-rules	REPO_PAGES/sm-cardinal-rules.md	binder-handbook-sm	
+move	guides/stage-management/handbook/intro/three-critical-duties.md	sm-critical-duties	REPO_PAGES/sm-critical-duties.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/actor-callback-procedure.md	sm-actor-callback-procedure	REPO_PAGES/sm-actor-callback-procedure.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/asm-callback-interview-procedure.md	sm-asm-callback-interview-procedure	REPO_PAGES/sm-asm-callback-interview-procedure.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/assigning-asms.md	sm-assigning-asms	REPO_PAGES/sm-assigning-asms.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/audition-preparation.md	sm-audition-preparation	REPO_PAGES/sm-audition-preparation.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/audition-procedure.md	sm-audition-procedure	REPO_PAGES/sm-audition-procedure.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/auditions.md	sm-auditions	REPO_PAGES/sm-auditions.md	binder-handbook-sm	
+move	guides/stage-management/handbook/beginnings/callback-preparation.md	sm-callback-preparation	REPO_PAGES/sm-callback-preparation.md	binder-handbook-sm	
+retire	guides/stage-management/handbook/beginnings/index.md	sm-beginnings			
+move	guides/stage-management/handbook/beginnings/post-audition-callbacks-procedures.md	sm-post-audition-callbacks-procedures	REPO_PAGES/sm-post-audition-callbacks-procedures.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/after-the-designers-run-i-publicity-photocall.md	sm-publicity-photocall	REPO_PAGES/sm-publicity-photocall.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/after-the-designers-run-i-video-promo.md	sm-video-promo	REPO_PAGES/sm-video-promo.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/after-the-designers-run-ii-running-acts.md	sm-running-acts	REPO_PAGES/sm-running-acts.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/blocking.md	sm-blocking	REPO_PAGES/sm-blocking.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/first-rehearsal-procedures.md	sm-first-rehearsal-procedures	REPO_PAGES/sm-first-rehearsal-procedures.md	binder-handbook-sm, binder-first-rehearsal	
+move	guides/stage-management/handbook/middles/general-rehearsal-procedures.md	sm-general-rehearsal-procedures	REPO_PAGES/sm-general-rehearsal-procedures.md	binder-handbook-sm	
+retire	guides/stage-management/handbook/middles/index.md	sm-middles			
+move	guides/stage-management/handbook/middles/line-notes.md	sm-line-notes	REPO_PAGES/sm-line-notes.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/minis.md	sm-minis	REPO_PAGES/sm-minis.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/next-steps.md	sm-next-steps	REPO_PAGES/sm-next-steps.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/rehearsal-etiquette.md	sm-rehearsal-etiquette	REPO_PAGES/sm-rehearsal-etiquette.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/spiking-the-stage.md	sm-spiking-the-stage	REPO_PAGES/sm-spiking-the-stage.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/the-designers-run.md	sm-the-designers-run	REPO_PAGES/sm-the-designers-run.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/the-first-rehearsal.md	sm-the-first-rehearsal	REPO_PAGES/sm-the-first-rehearsal.md	binder-handbook-sm, binder-first-rehearsal	
+move	guides/stage-management/handbook/middles/the-production-meeting.md	sm-the-production-meeting	REPO_PAGES/sm-the-production-meeting.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/the-rehearsal-report.md	sm-the-rehearsal-report	REPO_PAGES/sm-the-rehearsal-report.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/working-with-an-apsm.md	sm-working-with-an-apsm	REPO_PAGES/sm-working-with-an-apsm.md	binder-handbook-sm	
+move	guides/stage-management/handbook/middles/working-with-asms.md	sm-working-with-asms	REPO_PAGES/sm-working-with-asms.md	binder-handbook-sm	
+move	guides/stage-management/handbook/props-and-costumes/basic-props-process.md	sm-basic-props-process	REPO_PAGES/sm-basic-props-process.md	binder-handbook-sm, binder-handbook-props	
+move	guides/stage-management/handbook/props-and-costumes/communicating-with-costumes.md	sm-communicating-with-costumes	REPO_PAGES/sm-communicating-with-costumes.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/props-and-costumes/costumes-vs-props.md	sm-costumes-vs-props	REPO_PAGES/sm-costumes-vs-props.md	binder-handbook-sm, binder-handbook-costumes, binder-handbook-props	
+move	guides/stage-management/handbook/props-and-costumes/design.md	sm-costumes-design	REPO_PAGES/sm-costumes-design.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/props-and-costumes/faq-props.md	sm-faq-props	REPO_PAGES/sm-faq-props.md	binder-handbook-sm, binder-handbook-props	
+move	guides/stage-management/handbook/props-and-costumes/fittings.md	sm-fittings	REPO_PAGES/sm-fittings.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/props-and-costumes/measurements.md	sm-costumes-measurements	REPO_PAGES/sm-costumes-measurements.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/props-and-costumes/prop-tables.md	sm-prop-tables	REPO_PAGES/sm-prop-tables.md	binder-handbook-sm, binder-handbook-props	
+move	guides/stage-management/handbook/props-and-costumes/rehearsal-props.md	sm-rehearsal-props	REPO_PAGES/sm-rehearsal-props.md	binder-handbook-sm, binder-handbook-props	
+move	guides/stage-management/handbook/props-and-costumes/rehearsals-and-rehearsal-costumes.md	sm-rehearsals-rehearsal-costumes	REPO_PAGES/sm-rehearsals-rehearsal-costumes.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/props-and-costumes/tracking-props.md	sm-tracking-props	REPO_PAGES/sm-tracking-props.md	binder-handbook-sm, binder-handbook-props	
+move	guides/stage-management/handbook/props-and-costumes/working-with-costumes-i.md	sm-working-with-costumes-i	REPO_PAGES/sm-working-with-costumes-i.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/props-and-costumes/working-with-props.md	sm-working-with-props	REPO_PAGES/sm-working-with-props.md	binder-handbook-sm, binder-handbook-props	
+move	guides/stage-management/handbook/tech/just-before.md	sm-tech-just-before	REPO_PAGES/sm-tech-just-before.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/one-day-before.md	sm-tech-one-day-before	REPO_PAGES/sm-tech-one-day-before.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/pre-prep.md	sm-tech-pre-prep	REPO_PAGES/sm-tech-pre-prep.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/prep.md	sm-tech-prep	REPO_PAGES/sm-tech-prep.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/tech.md	sm-tech	REPO_PAGES/sm-tech.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/the-book.md	sm-the-book	REPO_PAGES/sm-the-book.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/the-day-of.md	sm-tech-day-of	REPO_PAGES/sm-tech-day-of.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/two-days-before.md	sm-tech-two-days-before	REPO_PAGES/sm-tech-two-days-before.md	binder-handbook-sm	
+move	guides/stage-management/handbook/tech/working-with-costumes-ii.md	sm-working-with-costumes-ii	REPO_PAGES/sm-working-with-costumes-ii.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/tech/writing-cues.md	sm-writing-cues	REPO_PAGES/sm-writing-cues.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/acknowledgements.md	sm-acknowledgements	REPO_PAGES/sm-acknowledgements.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/consent-policies.md	sm-consent-policies	REPO_PAGES/sm-consent-policies.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/dress-rehearsals.md	sm-dress-rehearsals	REPO_PAGES/sm-dress-rehearsals.md	binder-handbook-sm	
+retire	guides/stage-management/handbook/ends/index.md	sm-ends			
+move	guides/stage-management/handbook/ends/psm-submission-materials.md	sm-psm-submission-materials	REPO_PAGES/sm-psm-submission-materials.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/strike.md	sm-strike	REPO_PAGES/sm-strike.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/the-performance-report.md	sm-the-performance-report	REPO_PAGES/sm-the-performance-report.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/the-performance.md	sm-the-performance	REPO_PAGES/sm-the-performance.md	binder-handbook-sm	
+move	guides/stage-management/handbook/ends/working-with-costumes-iii.md	sm-working-with-costumes-iii	REPO_PAGES/sm-working-with-costumes-iii.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/ends/working-with-costumes-iv.md	sm-working-with-costumes-iv	REPO_PAGES/sm-working-with-costumes-iv.md	binder-handbook-sm, binder-handbook-costumes	
+move	guides/stage-management/handbook/figure-capture-checklist.md	sm-figure-capture-checklist	REPO_PAGES/sm-figure-capture-checklist.md	binder-handbook-sm	
+retire	guides/stage-management/handbook/index.md	intern			
+move	app/app-box-office.md	app-box-office	REPO_PAGES/app-box-office.md	binder-front-of-house-procedures	
+move	app/app-foh-report-view.md	app-foh-report-view	REPO_PAGES/app-foh-report-view.md	binder-front-of-house-procedures	
+move	app/app-foh-report.md	app-foh-report	REPO_PAGES/app-foh-report.md	binder-front-of-house-procedures	
+move	app/app-home-foh.md	app-home-foh	REPO_PAGES/app-home-foh.md	binder-front-of-house-procedures	
+move	app/app-home-sm.md	app-home-sm	REPO_PAGES/app-home-sm.md	binder-handbook-sm	
+move	app/app-rehearsal-report.md	app-rehearsal-report	REPO_PAGES/app-rehearsal-report.md	binder-handbook-sm, binder-docs-sm	
+move	app/app-run-sheets.md	app-run-sheets	REPO_PAGES/app-run-sheets.md	binder-production-management	
+move	app/app-tech-setup.md	app-tech-setup	REPO_PAGES/app-tech-setup.md	binder-production-management	
+move	app/index.md	app-home	REPO_PAGES/app-home.md	binder-production-management	

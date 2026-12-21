@@ -18,6 +18,7 @@ Dexter's calls:
 - **S8.** QR codes encode the served URL. Pin the `xt_id` before printing a QR from it.
 - **S9.** Forwards are written as static redirect pages (meta refresh + JS, canonical, noindex) at stage 09. They never overwrite a real page.
 - **S11.** The code uses the first 48 bits of the hash, so FileMaker and JavaScript can recompute it exactly without big numbers. Changed 2026-12-21, before any short URL had been served or printed.
+- **S12.** Old addresses that the tree can no longer derive (a page that moved, a page retired into another) are listed per site in `instances/<slug>/forwards.tsv`: `from` (an old path, or `@old-id` for an old id plus its code, recomputed each build), `to` (a served id). Unserved targets are reported, never guessed. This replaces the planned snapshot import: the 2026-12-21 flatten map knew every old path exactly, so the forwards were written from it. Code: `docrender/forwards.py`, tests `tests/test_forwards.py`.
 
 ## C. Contract for outside readers (FileMaker)
 
@@ -44,8 +45,4 @@ a                           ca978112ca1b    222752054364699    sqpwv
 
 Served URL = `<site_url><code>/`. Alternate addresses = `<site_url><folder path>/` and `<site_url><id>/`.
 
-Not built yet:
-
-- Importing the 2026-12-20 snapshot (gh-pages `6acb876`, `doc-index.json`) as extra forwards. **Required before the REPO_PAGES flatten**, or the pre-flatten paths die.
-
-Code: `docrender/shortcode.py`, `hooks/02_visibility.py`, `hooks/09_index.py`. Tests: `tests/test_shortcode.py`.
+Code: `docrender/shortcode.py`, `docrender/forwards.py`, `hooks/02_visibility.py`, `hooks/09_index.py`. Tests: `tests/test_shortcode.py`, `tests/test_forwards.py`.
