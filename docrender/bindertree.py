@@ -1,30 +1,30 @@
-"""binder-nav: the binder TREE. Spec: `specs/binder-nav.md` (2026-12-20).
+"""binder-nav: the binder TREE. Spec: `specs/binder-nav.md` (rev 2026-12-20 22:44).
 
-Two claimants on one fact, reconciled instead of ranked:
+Two claimants on one fact, reconciled AT BUILD TIME (no bot, no commits):
 
-    page side    `binder:` on any page. A string or a list of binder ids. The
-                 first entry is the page's HOME (N1). None declared = home is
-                 `binder-unfiled` (N2).
-    binder side  `chain:` on a `type: binder` page (binder-type.md B1). Owns
-                 ORDER (N3).
+    page side    `binder:` on every page, binders included. A list of binder
+                 ids, at least one. All listed binders are EQUAL; nothing on
+                 the page carries weight or order (N1).
+    binder side  `chain:` on a `type: binder` page. ORDER ONLY (N3).
 
-Membership = the chain + every page claiming the binder (N4). A claim the chain
-lacks is an UNSORTED member: it draws at the end of its binder, and
-`bin/reconcile_binders.py` writes it into the chain under `section: Unsorted`
-(N5), so the binder page stays the one true list.
+Membership = the chain + every page naming the binder (N4). A page that names a
+binder its chain lacks is UNORDERED: it renders at the end of that binder and
+the build report lists it for Michael to place (N5). A chain entry whose page
+doesn't name the binder is STALE membership: it still renders where the chain
+puts it, and the report flags it.
 
-FAILS (collected, raised only under `nav_source: binders`, otherwise reported
-as `WILL FAIL` so the shadow run can't break a live site):
+A page naming no binder and in no chain is UNFILED: built, searchable, not in the
+sidebar, and counted in the report (N2).
+
+FAILS (abort only under `nav_strict: true`, otherwise reported):
     a chain naming an id no page carries       (N6: forwarding + QR broke)
     a claim naming a binder that doesn't exist (same law, page side)
     a binder that contains itself              (N9)
     the retired flag, `binder: true|false`     (D8)
 
-Visibility wins (D4): only `public` members draw. Hidden and unlisted pages
-stay valid chain ids, so the dead-id rule never fires on a page that exists.
+Visibility wins (D4): only `public` members draw.
 
-This module only BUILDS the tree. It never touches MkDocs nav objects; the
-sidebar swap reads `build()` once the shadow diff is clean.
+This module only BUILDS the tree. bindernav.py turns it into MkDocs nav.
 """
 
 from __future__ import annotations
@@ -32,8 +32,6 @@ from __future__ import annotations
 from . import nav, state
 
 ROOT = "binder-root"
-UNFILED = "binder-unfiled"
-UNSORTED = "Unsorted"
 
 
 def _id(meta) -> str:
@@ -45,7 +43,7 @@ def _public(meta) -> bool:
 
 
 def claims(meta) -> list:
-    """The page's `binder:` ids, home first, deduped. The retired bool flag = []."""
+    """The page's `binder:` ids, deduped, all equal. The retired bool flag = []."""
     val = (meta or {}).get("binder")
     if val is None or isinstance(val, bool):
         return []
@@ -63,12 +61,13 @@ def claims(meta) -> list:
 def build(strict: bool | None = None) -> dict:
     """Resolve every binder. Returns
 
-        {"binders": {bid: {"src", "title", "entries", "unsorted"}},
-         "home":    {page id: home binder id},
+        {"binders":  {bid: {"src", "title", "entries", "unordered", "stale"}},
+         "unfiled":  [page id, ...],
          "failures": [message, ...]}
 
     `entries` is the chain resolved: {"section", "subtitle"} or {"id"}.
-    `unsorted` is the claims the chain lacks, in source order.
+    `unordered` is the claims the chain lacks, in source order.
+    `stale` is chain ids whose page doesn't name this binder.
     """
     by_id: dict = {}
     for src, meta in sorted(state.BY_SRC.items()):
@@ -83,7 +82,7 @@ def build(strict: bool | None = None) -> dict:
             continue
         raw = meta.get("chain")
         entries: list = []
-        listed: set = set()
+        listed: list = []
         for n, item in enumerate(raw if isinstance(raw, list) else [], 1):
             if isinstance(item, dict):
                 title = str(item.get("section") or "").strip()
@@ -101,67 +100,73 @@ def build(strict: bool | None = None) -> dict:
                 continue
             if cid not in listed:
                 entries.append({"id": cid})
-                listed.add(cid)
+                listed.append(cid)
         tree[pid] = {"src": src, "title": str(meta.get("title") or pid),
-                     "entries": entries, "listed": listed, "unsorted": []}
+                     "entries": entries, "listed": listed, "unordered": [], "stale": []}
 
-    listed_in: dict = {}
-    for bid in sorted(tree):
-        for cid in sorted(tree[bid]["listed"]):
-            listed_in.setdefault(cid, bid)
-
-    home: dict = {}
+    unfiled: list = []
+    named: dict = {}
     for pid, (src, meta) in by_id.items():
         if isinstance(meta.get("binder"), bool):
             failures.append(src + " `binder: " + str(meta["binder"]).lower() + "` is the "
-                            "RETIRED flag (binder-type.md B2). `binder:` names binder ids "
+                            "RETIRED flag (binder-type.md B2). `binder:` lists binder ids "
                             "now (binder-nav.md N1).")
-        if pid in (ROOT, UNFILED):
-            continue
         want = claims(meta)
-        if not want:
-            # Listed by a chain but no claim: the chain is the claim. Only a page
-            # in no chain AND with no `binder:` falls to unfiled (N2).
-            want = [listed_in[pid]] if pid in listed_in else [UNFILED]
-        home[pid] = want[0]
+        named[pid] = set(want)
         for bid in want:
             if bid not in tree:
-                if bid == UNFILED and UNFILED not in by_id:
-                    continue  # reported once below, not per page
-                failures.append(src + " claims binder `" + bid + "`, which does not "
+                failures.append(src + " names binder `" + bid + "`, which does not "
                                 "exist (no `type: binder` page carries that id).")
                 continue
             if bid == pid:
-                failures.append(src + " claims itself as its own binder.")
+                failures.append(src + " names itself as its own binder.")
                 continue
-            if pid not in tree[bid]["listed"] and pid not in tree[bid]["unsorted"]:
-                tree[bid]["unsorted"].append(pid)
+            if pid not in tree[bid]["listed"] and pid not in tree[bid]["unordered"]:
+                tree[bid]["unordered"].append(pid)
 
-    if UNFILED not in tree and any(h == UNFILED for h in home.values()):
-        state.note("missing_required", "No `" + UNFILED + "` binder exists, so pages that "
-                   "declare no `binder:` have nowhere to live. Add REPO_PAGES/BINDER/"
-                   + UNFILED + ".md (`type: binder`, `status: unlisted`).")
+    in_chain = set()
+    for bid, b in tree.items():
+        b["stale"] = [cid for cid in b["listed"] if bid not in named.get(cid, set())]
+        in_chain.update(b["listed"])
+    unfiled = sorted(pid for pid in by_id
+                     if pid != ROOT and not named.get(pid) and pid not in in_chain)
 
     failures.extend(_cycles(tree))
 
     if strict is None:
-        strict = str(state.INSTANCE.get("nav_source") or "").strip() == "binders"
+        strict = state.INSTANCE.get("nav_strict") is True
     if failures:
         if strict:
             from mkdocs.exceptions import Abort  # only under a real build
             raise Abort("binder-nav: " + str(len(failures)) + " failure(s)\n  "
                         + "\n  ".join(failures))
         for f in failures:
-            state.note("missing_required", "WILL FAIL under `nav_source: binders`: " + f)
+            state.note("missing_required", "binder-nav (fails under `nav_strict`): " + f)
 
+    _report(tree, unfiled)
     for b in tree.values():
         b.pop("listed", None)
-    return {"binders": tree, "home": home, "failures": failures}
+    return {"binders": tree, "unfiled": unfiled, "failures": failures}
+
+
+def _report(tree: dict, unfiled: list) -> None:
+    """The worklist half: what Michael has to place or confirm."""
+    for bid in sorted(tree):
+        b = tree[bid]
+        if b["unordered"]:
+            state.note("notes", "binder-nav UNORDERED in `" + bid + "` (rendered at the end; "
+                       "add to its chain to place): " + ", ".join(b["unordered"]))
+        if b["stale"] and bid != ROOT:
+            state.note("notes", "binder-nav STALE in `" + bid + "` (chain lists them, the "
+                       "page doesn't name this binder): " + ", ".join(b["stale"]))
+    if unfiled:
+        state.note("notes", "binder-nav UNFILED: " + str(len(unfiled)) + " page(s) name no "
+                   "binder and are not in the sidebar. Still built and searchable.")
 
 
 def _children(tree: dict, bid: str) -> list:
     b = tree[bid]
-    kids = [e["id"] for e in b["entries"] if "id" in e] + b["unsorted"]
+    kids = [e["id"] for e in b["entries"] if "id" in e] + b["unordered"]
     return [k for k in kids if k in tree]
 
 
@@ -191,19 +196,25 @@ def _cycles(tree: dict) -> list:
     return found
 
 
-def drawn(tree: dict, bid: str, depth: int = 0, seen: set | None = None) -> list:
-    """The sidebar rows one binder would draw: (depth, kind, label). D4 applied."""
+def ordered(b: dict) -> list:
+    """A binder's rendered entries: its chain, then its unordered members."""
+    return list(b["entries"]) + [{"id": i} for i in b["unordered"]]
+
+
+def drawn(tree: dict, bid: str, depth: int = 0, seen: set | None = None,
+          placed: set | None = None) -> list:
+    """The sidebar rows one binder would draw: (depth, kind, label).
+
+    Same rule as bindernav: a page or binder's FIRST appearance in sidebar order
+    is the real one ("page"/"binder"); every later appearance is a "link".
+    """
     seen = set() if seen is None else seen
+    placed = set() if placed is None else placed
     if bid in seen or bid not in tree:
         return []
     seen = seen | {bid}
     rows: list = []
-    b = tree[bid]
-    entries = list(b["entries"])
-    if b["unsorted"]:
-        entries.append({"section": UNSORTED, "subtitle": ""})
-        entries += [{"id": i} for i in b["unsorted"]]
-    for e in entries:
+    for e in ordered(tree[bid]):
         if "section" in e:
             rows.append((depth, "section", e["section"]))
             continue
@@ -212,9 +223,13 @@ def drawn(tree: dict, bid: str, depth: int = 0, seen: set | None = None) -> list
         if not _public(meta):
             continue
         title = str(meta.get("title") or cid)
+        if cid in placed:
+            rows.append((depth, "link", title))
+            continue
+        placed.add(cid)
         if cid in tree:
             rows.append((depth, "binder", title))
-            rows += drawn(tree, cid, depth + 1, seen)
+            rows += drawn(tree, cid, depth + 1, seen, placed)
         else:
             rows.append((depth, "page", title))
     return rows
@@ -228,12 +243,7 @@ def _meta_by_id(pid: str) -> dict:
 
 
 def shadow() -> dict:
-    """Stage 00c add-on: build the tree and REPORT the sidebar it would draw.
-
-    Shadow mode (binder-nav.md section 3, step 3). The folder sidebar keeps
-    serving; this just prints what binders would show, so the two can be
-    compared before `nav_source: binders` flips.
-    """
+    """Stage 00c add-on when NOT live: report the sidebar binders would draw."""
     if not any(nav.is_binder(m) or "binder" in (m or {}) for m in state.BY_SRC.values()):
         return {}
     got = build()
@@ -244,7 +254,7 @@ def shadow() -> dict:
         return got
     lines = ["binder-nav shadow sidebar (from `" + ROOT + "`):"]
     for depth, kind, label in drawn(tree, ROOT):
-        mark = {"section": "## ", "binder": "+ ", "page": "- "}[kind]
+        mark = {"section": "## ", "binder": "+ ", "page": "- ", "link": "~ "}[kind]
         lines.append("    " + "  " * depth + mark + label)
     reachable = {ROOT}
     stack = [ROOT]
@@ -253,11 +263,8 @@ def shadow() -> dict:
             if kid not in reachable:
                 reachable.add(kid)
                 stack.append(kid)
-    orphans = sorted(b for b in tree if b not in reachable and b != UNFILED)
+    orphans = sorted(b for b in tree if b not in reachable)
     if orphans:
         lines.append("    orphan binder(s), unreachable from root: " + ", ".join(orphans))
-    pending = sum(len(b["unsorted"]) for b in tree.values())
-    if pending:
-        lines.append("    " + str(pending) + " claim(s) waiting for the reconcile bot.")
     state.note("notes", "\n".join(lines))
     return got

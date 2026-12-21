@@ -7,8 +7,6 @@ draw.
 ⚠️ LENIENT BY DEFAULT ONCE LIVE (Dexter, 2026-12-20). Dead ids, missing
 binders, cycles and the old flag are REPORTED and skipped, and the build goes
 on. Add `nav_strict: true` to site.yml to make them abort (N6/N9 as written).
-Why: a red build freezes every content edit on the site, and the first live
-flip happened mid-sweep, before the shadow report had ever been read.
 
 Runs at stage 00, straight after instance.py sorts the folder tree, so every
 later on_nav stage (prune, shape, seal, settle, chain) works on the binder tree
@@ -18,11 +16,12 @@ Shape:
     top level        the chain of `binder-root` (D1)
     a binder         Section(title): the binder page first, then its entries
     `section:`       Section(label) holding the entries up to the next header
-    page at HOME     the real Page object, so active state + breadcrumbs follow
-                     the home chain only (D2)
-    page elsewhere   Link(title, url): it shows, it never claims "you are here"
-                     (D3's `?via=` highlight comes later)
-    nested binder    a Section at its home binder, a Link anywhere else
+    FIRST appearance the real Page object (or Section, for a binder), so active
+                     state + breadcrumbs follow it. Positional only: all binders
+                     a page names are equal (N1), so "first" means first in
+                     sidebar order, never first in the page's own list (D2)
+    later appearance Link(title, url): it shows, it never claims "you are here"
+    unordered        members the chain lacks render at the end (N5)
     not public       skipped (D4)
 
 Every Page not drawn gets `parent = None`, so no breadcrumb can show a folder
@@ -53,7 +52,7 @@ def swap(nav_obj, files):
     from mkdocs.structure.nav import Link, Section
 
     got = bindertree.build(strict=state.INSTANCE.get("nav_strict") is True)
-    tree, home = got["binders"], got["home"]
+    tree = got["binders"]
     if bindertree.ROOT not in tree:
         state.note("missing_required", "`nav_source: binders` but no `" + bindertree.ROOT
                    + "` binder. The folder sidebar was kept.")
@@ -88,26 +87,19 @@ def swap(nav_obj, files):
         if not _public(meta):
             return None
         title = str(meta.get("title") or page.title or cid)
-        at_home = home.get(cid) == bid
-        if cid in tree:
-            if at_home and cid not in seen:
-                kids = branch(cid, seen | {cid})
-                return Section(title, kids) if kids else None
-            return Link(title, page.file.url)
-        if at_home and place(page):
+        if cid in tree and cid not in seen and place(page):
+            kids = branch(cid, seen | {cid})
+            return Section(title, kids) if kids else None
+        if cid not in tree and place(page):
             return page
         return Link(title, page.file.url)
 
     def branch(bid: str, seen: frozenset) -> list:
-        b = tree[bid]
-        entries = list(b["entries"])
-        if b["unsorted"]:
-            entries.append({"section": bindertree.UNSORTED})
-            entries += [{"id": i} for i in b["unsorted"]]
+        entries = bindertree.ordered(tree[bid])
         out: list = []
         bpage = by_id.get(bid)
-        if bid != bindertree.ROOT and bpage is not None and place(bpage):
-            out.append(bpage)
+        if bid != bindertree.ROOT and bpage is not None:
+            out.append(bpage)  # placed by node() when its Section was claimed
         current = None
         for e in entries:
             if "section" in e:
@@ -128,7 +120,7 @@ def swap(nav_obj, files):
     nav_obj.items = items
     nav_obj.pages = list(drawn)
     state.note("notes", "binder-nav LIVE: sidebar drawn from `" + bindertree.ROOT + "`, "
-               + str(len(drawn)) + " page(s) at home, folder tree discarded.")
+               + str(len(drawn)) + " page(s) placed, folder tree discarded.")
     return nav_obj
 
 
