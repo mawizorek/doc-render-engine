@@ -112,13 +112,14 @@ def test_presets_kinds_and_flags():
     binder.on_nav(None, {}, files)
     kinds = [(p["id"], p["kind"]) for p in binder._PLAN]
     assert kinds[0][1] == "binder" and ("program-general", "program") in kinds
-    assert ("binder-old", "binder") in kinds and ("binder-td", "binder") in kinds
+    assert ("binder-td", "binder") in kinds
+    # binder-nav N1 / D8: the retired bool flag is no longer a preset. bindertree reports it.
+    ids = [k for k, _ in kinds]
+    assert "binder-old" not in ids and "stray" not in ids
     td = next(p for p in binder._PLAN if p["id"] == "binder-td")
     assert td["pages"][0] == {"section": "Safety", "subtitle": "Programs you have completed"}
     assert not any(p.get("title") == "Secret" for p in td["pages"])
-    req = _report("missing_required")
-    assert "DEPRECATED" in req and "stray" not in [k for k, _ in kinds] and "pages/stray.md `binder: true` does nothing" in req
-    assert "REFUSES `policy-secret`" in req
+    assert "REFUSES `policy-secret`" in _report("missing_required")
 
 
 def test_packet_accepts_binder():
