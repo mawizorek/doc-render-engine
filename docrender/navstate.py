@@ -5,7 +5,10 @@ Stage ordering (why 00bb, why 06b): hooks/README.md. Reader-facing contract and
 the cost of `expanded`: README section 3 and section 7. This docstring holds
 what someone EDITING this file has to know, and points at the rest.
 
-Declared on a folder's `index.md`, and NOWHERE ELSE. Four values, each with a
+Declared on a folder's `index.md`, and NOWHERE ELSE -- except, since
+2026-12-20, a `type: binder` page (specs/binder-nav.md N11), where
+docrender/bindernav.py reads it through `declared()` and only `hidden` is built.
+Four values, each with a
 bare-verb alias, because Michael asked for one and a vocabulary where only one
 value has a short form is a vocabulary you have to remember:
 
@@ -305,7 +308,7 @@ def _site_default() -> str:
 
 
 def _misplaced() -> None:
-    '''Report `nav:` on any page that is not a folder index or the site root.
+    '''Report `nav:` on any page that is not a folder index, the site root, or a binder.
 
     A folder's open state is a fact about the FOLDER, so the only page that can
     speak for it is the one MkDocs already treats as the folder's own page. On a
@@ -316,16 +319,23 @@ def _misplaced() -> None:
     written when the root index could not be read by anything, which made it an
     exemption protecting a dead key. `_site_default` is the implementation it
     was always implying.
+
+    ⭐ AND A `type: binder` PAGE IS EXEMPT SINCE 2026-12-20 (binder-nav N11):
+    folder `nav:` moves onto binders, and docrender/bindernav.py reads it
+    through `declared()`. Exempting it without that reader would repeat the
+    dead-control shape the paragraph above describes.
     '''
     for src, meta in state.BY_SRC.items():
         if 'nav' not in meta:
             continue
         if src == SITE_ROOT or src.endswith('/index.md'):
             continue
+        if str(meta.get('type') or '').strip().lower() == 'binder':
+            continue
         state.note(
             'notes',
-            src + ': `nav:` only means something on a folder index.md. Ignored '
-            + 'here. Move it to the index of the folder you meant.',
+            src + ': `nav:` only means something on a folder index.md or a '
+            + '`type: binder` page. Ignored here.',
         )
 
 
