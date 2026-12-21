@@ -39,6 +39,19 @@ nav_source: binders
 # folder URLs on the next build.
 short_urls: true
 
+# =============================================================================
+# </> THE SOURCE ICON (2026-12-21, docrender/srctrace.py)
+# =============================================================================
+# > Michael: *"a small icon that just looks like a miscellaneous code icon.
+# > When clicked ... asking for a router code ... type in MAW ... to get to the
+# > repo page."*
+#
+# A `</>` at the foot of every page. The code opens THIS page's file on GitHub,
+# and the link is sealed, so view-source shows ciphertext. It's a curtain for
+# nosy readers, not a lock: the code is written right here in a public file.
+# Skipped on `chrome: app` pages and in print. Delete this line to remove it.
+source_trace: [MAW]
+
 # ⭐ OTHER NAMES THIS SITE ANSWERS TO ON THE COMMAND LINE (added 2026-08-05).
 #
 # `publish` (the terminal helper) resolves whatever you type against the slug
