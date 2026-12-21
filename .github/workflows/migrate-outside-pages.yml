@@ -6,13 +6,12 @@ name: Migration · outside pages flatten (one-shot, 2026-12-21)
 # the ENGINE on purpose: the content repo holds documents only.
 #
 # Old addresses keep working through instances/uritp/forwards.tsv
-# (docrender/forwards.py), which lands in the same PR so the publish this
-# push triggers already forwards them.
+# (docrender/forwards.py).
 #
 # Idempotent. The report is the COMMIT MESSAGE on uritp-docs.
-# Re-armed 2026-12-21 ~10:00 ET: the first run (merge of #321) left no
-# commit on uritp-docs; the script now skips and reports unreadable files
-# instead of aborting.
+# Runs 1 and 2 (merges of #321, #322) both stopped at the 5-minute job
+# timeout. Budget is now 20 minutes, git can never wait on a prompt, every
+# step has its own timeout and prints the clock, so a stall names its step.
 #
 # ⚠️ DELETE this workflow, the script and the TSV once the build-time binder
 # self-heal lands, together with migrate-binder-stamp.yml.
@@ -33,18 +32,24 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  GIT_TERMINAL_PROMPT: "0"
+  GIT_EDITOR: "true"
+
 jobs:
   flatten:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - name: Check out the engine
+        timeout-minutes: 5
         uses: actions/checkout@v4
         with:
           ref: main
           path: engine
 
       - name: Check out uritp-docs
+        timeout-minutes: 10
         uses: actions/checkout@v4
         with:
           repository: mawizorek/uritp-docs
@@ -53,15 +58,20 @@ jobs:
           token: ${{ secrets.DOCRENDER_TOKEN }}
 
       - name: Flatten
+        timeout-minutes: 3
         run: |
-          python3 engine/bin/migrations/outside_pages.py \
+          date -u
+          timeout 150 python3 -u engine/bin/migrations/outside_pages.py \
             engine/bin/migrations/2026-12-21-outside-pages.tsv content > report.txt
+          date -u
           cat report.txt
           { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit to uritp-docs main, only if anything changed
+        timeout-minutes: 4
         working-directory: content
         run: |
+          date -u
           if [ -z "$(git status --porcelain)" ]; then
             echo "Nothing to move. Already current." >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -69,6 +79,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -F ../report.txt
-          git pull --rebase
-          git push
+          git commit -q -F ../report.txt
+          date -u
+          git push || { git pull --rebase --no-edit && git push; }
+          date -u
