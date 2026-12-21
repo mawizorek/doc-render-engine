@@ -1,0 +1,78 @@
+name: Migration · uritp nav build (one-shot, 2026-12-21)
+
+# ONE-SHOT. Applies bin/migrations/2026-12-21-nav-build.json to uritp-docs:
+# sectioned chains on the SM handbook, Production Management, FOH and Courses
+# binders, typo ids fixed (old ids forward via
+# instances/uritp/forwards-2026-12-21-nav.tsv, same PR), heading-only pages set
+# unlisted, one retitle. Lives in the ENGINE: the content repo holds documents only.
+#
+# Idempotent. The report is the COMMIT MESSAGE on uritp-docs.
+# ⚠️ DELETE with the other migrate-*.yml once binder self-heal lands.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bin/migrations/2026-12-21-nav-build.json"
+      - "bin/migrations/nav_build.py"
+      - ".github/workflows/migrate-nav-build.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: migrate-nav-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  GIT_TERMINAL_PROMPT: "0"
+  GIT_EDITOR: "true"
+
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the engine
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: engine
+
+      - name: Check out uritp-docs
+        timeout-minutes: 10
+        uses: actions/checkout@v4
+        with:
+          repository: mawizorek/uritp-docs
+          ref: main
+          path: content
+          token: ${{ secrets.DOCRENDER_TOKEN }}
+
+      - name: Build the nav
+        timeout-minutes: 3
+        run: |
+          date -u
+          timeout 150 python3 -u engine/bin/migrations/nav_build.py \
+            engine/bin/migrations/2026-12-21-nav-build.json content > report.txt
+          date -u
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit to uritp-docs main, only if anything changed
+        timeout-minutes: 4
+        working-directory: content
+        run: |
+          date -u
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to change. Already current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -F ../report.txt
+          date -u
+          git push || { git pull --rebase --no-edit && git push; }
+          date -u

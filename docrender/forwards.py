@@ -6,7 +6,9 @@ another, also needs its OLD address to keep working: printed QR codes and
 bookmarks point at it. Those addresses cannot be derived from the tree any
 more, so the site lists them:
 
-    instances/<slug>/forwards.tsv     from <TAB> to [<TAB> why]
+    instances/<slug>/forwards*.tsv    from <TAB> to [<TAB> why]
+                                      (every matching file, name order; one
+                                      file per migration keeps diffs small)
 
     from   an old site path, e.g. `guides/foh/` (slashes optional), or
            `@<old-id>`: the old id AND its 5-char code, computed here with
@@ -53,8 +55,9 @@ def apply(files) -> int:
     if not shortcode.enabled():
         return 0
     slug = str(state.INSTANCE.get("slug") or "").strip()
-    path = state.ENGINE_ROOT / "instances" / slug / "forwards.tsv"
-    if not slug or not path.is_file():
+    base = state.ENGINE_ROOT / "instances" / slug
+    paths = sorted(p for p in base.glob("forwards*.tsv") if p.is_file()) if slug else []
+    if not paths:
         return 0
     served = {}
     for f in files.documentation_pages():
@@ -64,7 +67,7 @@ def apply(files) -> int:
             served[pid] = url
     added = 0
     missing = []
-    for frm, to in _rows(path):
+    for frm, to in [row for p in paths for row in _rows(p)]:
         target = served.get(to)
         if not target:
             missing.append(frm + " -> " + to)
