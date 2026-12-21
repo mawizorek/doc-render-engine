@@ -13,7 +13,8 @@ action, path, id, new_path, binder, fix.
 
 Then every binder named in a moved row gets the row's id appended to its
 `chain:` (map order), unless it is already there. Idempotent: a rerun finds
-everything moved/retired/chained and changes nothing.
+everything moved/retired/chained and changes nothing. A file that can't be
+read (not UTF-8, say) is skipped and reported, never half-written.
 
 stdout is the commit message, so the report lives in git history.
 """
@@ -99,7 +100,7 @@ def main(tsv, root):
         rows = list(csv.DictReader(f, delimiter="\t"))
     moved, retired, current, skipped, chains = [], [], [], [], {}
     for r in rows:
-        act, path, pid = r["action"].strip(), r["path"].strip(), r["id"].strip()
+        act, path, pid = (r.get("action") or "").strip(), (r.get("path") or "").strip(), (r.get("id") or "").strip()
         src = root / path
         if act == "retire":
             if src.is_file():
@@ -111,8 +112,8 @@ def main(tsv, root):
         if act != "move":
             skipped.append(path + ": unknown action " + act)
             continue
-        dst = root / r["new_path"].strip()
-        binders = [b.strip() for b in r["binder"].split(",") if b.strip()]
+        dst = root / (r.get("new_path") or "").strip()
+        binders = [b.strip() for b in (r.get("binder") or "").split(",") if b.strip()]
         if not src.is_file():
             if dst.is_file():
                 current.append(path)
@@ -124,7 +125,10 @@ def main(tsv, root):
         if dst.exists():
             skipped.append(path + ": " + r["new_path"] + " already exists")
             continue
-        text, err = stamp(src.read_bytes().decode("utf-8"), pid, binders, (r.get("fix") or "").strip())
+        try:
+            text, err = stamp(src.read_bytes().decode("utf-8"), pid, binders, (r.get("fix") or "").strip())
+        except Exception as e:  # never let one file sink the run; report it
+            text, err = None, "could not read: " + type(e).__name__ + " " + str(e)[:80]
         if err:
             skipped.append(path + ": " + err)
             continue
@@ -136,8 +140,11 @@ def main(tsv, root):
             chains.setdefault(b, []).append(pid)
     appended = 0
     for b, ids in chains.items():
-        n, err = chain_append(root / "REPO_PAGES" / "BINDERS" / (b + ".md"), ids) \
-            if (root / "REPO_PAGES" / "BINDERS" / (b + ".md")).is_file() else (None, "binder file not found")
+        bp = root / "REPO_PAGES" / "BINDERS" / (b + ".md")
+        try:
+            n, err = chain_append(bp, ids) if bp.is_file() else (None, "binder file not found")
+        except Exception as e:
+            n, err = None, "could not edit: " + type(e).__name__ + " " + str(e)[:80]
         if err:
             skipped.append("chain " + b + ": " + err)
         else:
