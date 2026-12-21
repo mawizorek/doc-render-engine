@@ -2,26 +2,30 @@
 
 Status: SPEC 2026-12-21. Owner: Dev Dexter (engine). Content moves: Mainstage Milo.
 
-> Michael adopted Theatre Notes (`theatre-docs`) for craft knowledge that isn't Rochester-specific. uritp stays about the program and links across to it.
+> Michael adopted Theatre Notes (`theatre-docs`) for craft knowledge that isn't Rochester-specific. uritp stays about the program.
+
+## Rulings (Michael, 12-21 14:32)
+
+- **Fix the build.** That's T1, and it comes first.
+- **Inventory pages stay in uritp-docs.**
+- **Vectorworks docs move to theatre.** So do the craft notes still in ClickUp, as proper repo pages.
+- **No forwarding between the two sites.** They're separate IP. A page that moves leaves its uritp addresses behind on purpose.
 
 ## T1. Fix the hang (blocker)
 
-Theatre hasn't published since 2026-08-04. Its render **hangs** instead of failing (build.yml note, 08-05). On 12-21, `hooks/00_instance.py` gained a CI-only watchdog: after 15 minutes it prints every thread's stack and exits red.
+Theatre hasn't published since 2026-08-04. Its render **hangs** instead of failing (build.yml note, 08-05). Every routine run since has sat until the 15-minute job timeout, which is why the Actions list reads "cancelled" across the board even though uritp deploys fine.
 
-- Read the stuck line from the first red theatre run, fix the cause, then remove the watchdog.
-- Suspects, unverified: a cross-site `@peer:` resolve fetching a peer index with no timeout, `generate-snippets.py` or `.vscode/` being picked up as content, or a self-referencing chain.
+- **Watchdog** (`hooks/00_instance.py`, CI only): at 10 minutes it writes every thread's stack into the **run summary** and exits red.
+- Next: read the stuck line, fix the cause, remove the watchdog.
+- Suspects, unverified: a regex backtracking on the 130-row circuit-schedule tables (`theme: database`), the `peers: template` index fetch with no timeout, or `generate-snippets.py` / `.vscode/` in the content root.
 
-## T2. Cross-site forwards (new engine work)
+## ~~T2. Cross-site forwards~~ (dropped)
 
-Short-URL forwards (`short-urls.md` S4) only cover addresses within one site. A page that **moves from uritp to theatre** needs its uritp addresses (code, id, folder path) to keep working.
+Refused by the ruling above: separate IP, no forwarding.
 
-- When a page leaves uritp, its uritp code, `<id>/` and folder path forward to the theatre URL.
-- Source: a row in `forwards*.tsv` with an absolute target. The format needs checking against the 12-21 forwards files first.
-- Never duplicate a page across sites. An id lives in exactly one content repo. The build reports an id that exists in two peers.
+## T3. Links across (open)
 
-## T3. Links back
-
-uritp pages link to moved craft pages with `@theatre:<id>`, which already resolves through the peer's `doc-index.json`. Nothing to build. Milo rewrites the links as he moves pages.
+`@theatre:<id>` already resolves between peers, so nothing needs building. Still open: given "separate IP", should uritp pages link to theatre pages at all? Until Michael says, Milo doesn't add cross-site links.
 
 ## T4. Same switches as uritp, later
 
@@ -29,4 +33,4 @@ Turn on `nav_source: binders`, `short_urls: true` and `source_trace` for theatre
 
 ## Order
 
-T1, then T2 (before the first page moves), then Milo moves pages, then T4.
+T1, then Milo moves pages, then T4.
