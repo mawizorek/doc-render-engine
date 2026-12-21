@@ -1,0 +1,16 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "render-hang",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^\\s+File \"(.+)\", line (\\d+) in (.+)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      ]
+    }
+  ]
+}
