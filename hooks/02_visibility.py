@@ -1,3 +1,18 @@
-"""Stage 02 -- the publication gate. Must run before anything indexes."""
+"""Stage 02 -- the publication gate. Must run before anything indexes.
 
-from docrender.visibility import on_files, on_page_markdown  # noqa: F401
+Then, under `short_urls: true`, every surviving id'd page moves to its served
+short code (docrender/shortcode.py). It runs HERE, after visibility has dropped
+hidden pages and before MkDocs builds the nav, so every later stage sees the
+final URLs.
+"""
+
+from docrender import shortcode
+from docrender.visibility import on_files as _gate
+from docrender.visibility import on_page_markdown  # noqa: F401
+
+
+def on_files(files, config):
+    result = _gate(files, config)
+    files = result if result is not None else files
+    shortcode.assign(files, config)
+    return files
