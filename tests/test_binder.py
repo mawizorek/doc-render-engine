@@ -36,7 +36,7 @@ PAGES = {
             {"section": "Shop"},
             "shop-index",               # an index stays ONE page
             "policy-hours",
-            "binder-other",             # refused
+            "binder-other",             # nested binder: opens (binder-nav D6)
             "policy-nope",              # dead
             "policy-secret",            # unlisted: refused by presets
         ],
@@ -86,7 +86,8 @@ def test_expanded_shape():
         ("policy-hours", ""), ("policy-secret", ""),
     ]
     assert any("again at entry" in n for n in state.REPORT["notes"])
-    assert "binder inside a binder" in _report("missing_required")
+    # binder-nav D6: a nested binder opens as a section; its repeat of policy-hours is noted.
+    assert {"section": "Other", "subtitle": ""} in got
     assert "policy-nope" in _report("dead_links")
 
 
